@@ -65,7 +65,9 @@ function RecordCard<T>({
       ) : (
         <h3 className="erp-view-title">{schema.title(row)}</h3>
       )}
-      {!compact && schema.meta && <div className="erp-view-meta">{schema.meta(row)}</div>}
+      {!compact && schema.meta && (
+        <div className="erp-view-meta">{schema.meta(row)}</div>
+      )}
     </article>
   );
 }
@@ -140,7 +142,9 @@ function CalendarView<T>({
           >
             {date && (
               <>
-                <time dateTime={date} aria-label={date}>{Number(date.slice(8))}일</time>
+                <time dateTime={date} aria-label={date}>
+                  {Number(date.slice(8))}일
+                </time>
                 {(days.get(date) ?? []).map((row) => card(row, true))}
               </>
             )}
@@ -158,7 +162,9 @@ function CalendarView<T>({
                 {Number(date.slice(5, 7))}월 {Number(date.slice(8))}일
               </time>
             </h4>
-            <div className="erp-view-cards">{records.map((row) => card(row))}</div>
+            <div className="erp-view-cards">
+              {records.map((row) => card(row))}
+            </div>
           </section>
         ))}
       </div>
@@ -174,7 +180,9 @@ function CalendarView<T>({
       {undated.length > 0 && (
         <section className="erp-calendar-undated">
           <h3>날짜 확인 필요 ({undated.length})</h3>
-          <div className="erp-view-cards">{undated.map((row) => card(row))}</div>
+          <div className="erp-view-cards">
+            {undated.map((row) => card(row))}
+          </div>
         </section>
       )}
     </section>
@@ -322,7 +330,11 @@ export function DataViews<T>({
         />
       ) : (
         <>
-          {active !== "table" && <p className="erp-view-count" role="status">{result.total}개{active === "calendar" ? " 검색 결과" : " 표시"}</p>}
+          {active !== "table" && (
+            <p className="erp-view-count" role="status">
+              {result.total}개{active === "calendar" ? " 검색 결과" : " 표시"}
+            </p>
+          )}
           {active === "table" && (
             <DataTable
               key={JSON.stringify([effectiveSearch, effectiveFilters])}

@@ -109,11 +109,18 @@ const columns: DataColumn<Customer>[] = [
     searchable: true,
     hideable: true,
   },
-  { id: "date", label: "등록일", value: (row) => row.date, sortable: true },
+  {
+    id: "date",
+    label: "등록일",
+    value: (row) => row.date,
+    sortable: true,
+    nowrap: true,
+  },
   {
     id: "status",
     label: "상태",
     value: (row) => row.status,
+    nowrap: true,
     render: (row) => <Status tone={tones[row.status]}>{row.status}</Status>,
   },
 ];
@@ -221,14 +228,18 @@ export function TablePreview({ multiView = false }: { multiView?: boolean }) {
     setMessage("예시 정보를 저장했어요.");
   }
 
-  const [mode, setMode] = useState<"ready" | "empty" | "loading" | "error" | "denied">(
-    "ready",
-  );
+  const [mode, setMode] = useState<
+    "ready" | "empty" | "loading" | "error" | "denied"
+  >("ready");
   const View = multiView ? MultiViewPreview : DataTable<Customer>;
   return (
     <div className="min-w-0 space-y-4">
       <header>
-        <h1 ref={headingRef} tabIndex={-1} className="text-[1.375rem] font-semibold">
+        <h1
+          ref={headingRef}
+          tabIndex={-1}
+          className="text-[1.375rem] font-semibold"
+        >
           {multiView ? "공통 데이터 뷰" : "공통 테이블"}
         </h1>
         <p className="text-erp-secondary">

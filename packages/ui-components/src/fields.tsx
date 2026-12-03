@@ -24,7 +24,15 @@ function Field({
 }: FieldInfo & { id: string; children: ReactNode; required?: boolean }) {
   return (
     <div className="erp-field">
-      <label htmlFor={id}>{label}{required && <span className="erp-required" aria-hidden="true"> *</span>}</label>
+      <label htmlFor={id}>
+        {label}
+        {required && (
+          <span className="erp-required" aria-hidden="true">
+            {" "}
+            *
+          </span>
+        )}
+      </label>
       {children}
       {description && <p id={id + "-hint"}>{description}</p>}
       {error && (
@@ -55,7 +63,13 @@ export function Input({
   const generated = useId();
   const key = id ?? generated;
   return (
-    <Field id={key} label={label} error={error} description={description} required={props.required}>
+    <Field
+      id={key}
+      label={label}
+      error={error}
+      description={description}
+      required={props.required}
+    >
       <input
         {...props}
         id={key}
@@ -82,7 +96,13 @@ export function Textarea({
   const generated = useId();
   const key = id ?? generated;
   return (
-    <Field id={key} label={label} error={error} description={description} required={props.required}>
+    <Field
+      id={key}
+      label={label}
+      error={error}
+      description={description}
+      required={props.required}
+    >
       <textarea
         {...props}
         id={key}
@@ -117,7 +137,13 @@ export function Select({
   const generated = useId();
   const key = id ?? generated;
   return (
-    <Field id={key} label={label} error={error} description={description} required={props.required}>
+    <Field
+      id={key}
+      label={label}
+      error={error}
+      description={description}
+      required={props.required}
+    >
       <select
         {...props}
         id={key}

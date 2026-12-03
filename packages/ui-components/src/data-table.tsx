@@ -256,6 +256,7 @@ export function DataTable<T>({
                         key={column.id}
                         scope="col"
                         data-align={column.align}
+                        data-nowrap={column.nowrap}
                         aria-sort={
                           active
                             ? query.sort?.direction === "asc"
@@ -341,7 +342,11 @@ export function DataTable<T>({
                           ? column.render(row)
                           : String(column.value(row) ?? "—");
                         return (
-                          <td key={column.id} data-align={column.align}>
+                          <td
+                            key={column.id}
+                            data-align={column.align}
+                            data-nowrap={column.nowrap}
+                          >
                             {onOpenRow && column.id === openColumnId ? (
                               <button
                                 type="button"
@@ -364,8 +369,10 @@ export function DataTable<T>({
           </div>
           <div className="erp-table-footer">
             <p role="status" aria-live="polite">
-              전체 {rows.length}개 중 {result.total}개 ·{" "}
-              {result.page * effectiveQuery.pageSize + 1}–
+              {result.total === rows.length
+                ? `전체 ${rows.length}개`
+                : `전체 ${rows.length}개 중 ${result.total}개`}{" "}
+              · {result.page * effectiveQuery.pageSize + 1}–
               {result.page * effectiveQuery.pageSize + result.rows.length} 표시
             </p>
             {pageSize && result.pageCount > 1 && (

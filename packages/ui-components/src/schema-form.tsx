@@ -53,7 +53,12 @@ export function SchemaForm({
   }, [focusRequest]);
 
   useEffect(() => {
-    if (focusOnMount) form.current?.querySelector<HTMLElement>("input:not(:disabled), select:not(:disabled), textarea:not(:disabled)")?.focus();
+    if (focusOnMount)
+      form.current
+        ?.querySelector<HTMLElement>(
+          "input:not(:disabled), select:not(:disabled), textarea:not(:disabled)",
+        )
+        ?.focus();
   }, [focusOnMount]);
 
   function renderField(field: FormField) {
@@ -77,7 +82,18 @@ export function SchemaForm({
         }),
     };
     if (field.type === "select")
-      return <Select key={field.id} {...props} options={field.options} placeholder={field.placeholder ?? (field.required ? "선택해 주세요" : "선택 안 함")} placeholderDisabled={Boolean(field.required)} />;
+      return (
+        <Select
+          key={field.id}
+          {...props}
+          options={field.options}
+          placeholder={
+            field.placeholder ??
+            (field.required ? "선택해 주세요" : "선택 안 함")
+          }
+          placeholderDisabled={Boolean(field.required)}
+        />
+      );
     if (field.type === "textarea")
       return (
         <Textarea
@@ -118,7 +134,9 @@ export function SchemaForm({
         onSubmit(formPayload(fields, values));
       }}
     >
-      {fields.some((field) => field.required) && <p className="erp-form-required-note">* 필수 항목</p>}
+      {fields.some((field) => field.required) && (
+        <p className="erp-form-required-note">* 필수 항목</p>
+      )}
       <div className="erp-form-fields">{basic.map(renderField)}</div>
       {advanced.length > 0 && (
         <>

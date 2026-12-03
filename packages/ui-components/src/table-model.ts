@@ -8,6 +8,7 @@ export type TableColumn<T> = {
   sortable?: boolean;
   hideable?: boolean;
   align?: "start" | "end";
+  nowrap?: boolean;
 };
 
 export type TableFilter = {

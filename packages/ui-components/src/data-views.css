@@ -9,7 +9,10 @@
   gap: var(--erp-gap-1);
   justify-self: start;
 }
-.erp-view-switch .erp-button[aria-pressed="true"] {
+.erp-view-switch .erp-button[aria-pressed="false"] {
+  color: var(--erp-secondary);
+}
+.erp-view-switch .erp-button.erp-button--text[aria-pressed="true"] {
   background: var(--erp-primary-selected);
   color: var(--erp-primary);
 }
@@ -155,4 +158,17 @@ button.erp-view-title {
     margin-bottom: var(--erp-gap-1);
     font-weight: 600;
   }
+}
+
+/* Keep shared search and the table-specific controls in a single visual surface. */
+.erp-data-views:has(> .erp-view-toolbar + .erp-data-table) > .erp-view-toolbar {
+  border-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.erp-data-views > .erp-view-toolbar + .erp-data-table {
+  margin-top: calc(-1 * var(--erp-gap-3));
+  border-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
 }

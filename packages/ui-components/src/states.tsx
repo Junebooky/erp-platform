@@ -113,5 +113,11 @@ export function Skeleton({
 
 // Display state only; access must be decided and enforced by the caller/server.
 export function PermissionState({ action }: { action?: ReactNode }) {
-  return <EmptyState title="이 정보를 볼 수 있는 권한이 없어요." description="필요하다면 관리자에게 문의해 주세요." action={action} />;
+  return (
+    <EmptyState
+      title="이 정보를 볼 수 있는 권한이 없어요."
+      description="필요하다면 관리자에게 문의해 주세요."
+      action={action}
+    />
+  );
 }

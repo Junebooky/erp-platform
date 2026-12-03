@@ -50,13 +50,17 @@ export function DetailPanel({
     const element = panel.current;
     if (!element) return;
     if (open && !element.open) {
-      opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      opener.current =
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
       element.showModal();
     } else if (!open && element.open) {
       element.close();
       const target = opener.current;
       if (target?.isConnected && target.getClientRects().length) target.focus();
-      if (!target || document.activeElement !== target) returnFocusRef?.current?.focus();
+      if (!target || document.activeElement !== target)
+        returnFocusRef?.current?.focus();
       opener.current = null;
     }
   }, [open, returnFocusRef]);

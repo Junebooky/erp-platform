@@ -20,7 +20,7 @@ test("all four views share filtered records and the same detail edit", async ({
   await board.getByRole("button", { name: "모노 스튜디오" }).click();
   const panel = page.getByRole("dialog", { name: "고객 정보" });
   await panel.getByRole("button", { name: "수정하기" }).click();
-  await panel.getByLabel("상태", { exact: true }).selectOption("완료");
+  await panel.getByRole("combobox", { name: "상태", exact: true }).selectOption("완료");
   await panel.getByRole("button", { name: "저장하기" }).click();
   await panel.getByRole("button", { name: "상세 패널 닫기" }).click();
   await expect(
