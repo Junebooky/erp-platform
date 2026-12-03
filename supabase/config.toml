@@ -1,0 +1,45 @@
+# Local test stack only. No remote project link.
+project_id = "erp-platform-local"
+
+[api]
+# Local gateway for Auth only; ERP schemas remain unexposed.
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+
+[db.seed]
+enabled = false
+
+[auth]
+# Local-only Auth verification. No hosted connection.
+enabled = true
+site_url = "http://127.0.0.1:3000"
+enable_signup = false
+enable_anonymous_sign_ins = false
+jwt_expiry = 300
+minimum_password_length = 12
+
+[auth.email]
+# CLI v2 maps this flag to email provider availability, not signup alone.
+# Keep the provider enabled; [auth].enable_signup=false blocks public signup.
+enable_signup = true
+enable_confirmations = true
+
+[auth.email.template.invite]
+subject = "ERP Platform 계정 초대"
+content_path = "./supabase/templates/invite.html"
+
+[auth.email.template.recovery]
+subject = "ERP Platform 비밀번호 재설정"
+content_path = "./supabase/templates/recovery.html"
+
+[local_smtp]
+enabled = true
+port = 54324
