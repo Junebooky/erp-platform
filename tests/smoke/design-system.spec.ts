@@ -115,9 +115,9 @@ test("narrow layouts and reduced motion preserve usable controls", async ({
   await page.emulateMedia({ reducedMotion: "reduce" });
   expect(
     await page.evaluate(() =>
-      getComputedStyle(document.documentElement)
-        .getPropertyValue("--erp-motion")
-        .trim(),
+      getComputedStyle(document.querySelector(".erp-button")!).transitionDuration
+        .split(",")
+        .every((duration) => Number.parseFloat(duration) === 0),
     ),
-  ).toBe("0ms");
+  ).toBe(true);
 });
