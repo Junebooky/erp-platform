@@ -1,12 +1,17 @@
 import { expect, test } from "@playwright/test";
 
-test("opens a 400px panel, edits locally and preserves list query and page", async ({ page }) => {
+test("opens a 400px panel, edits locally and preserves list query and page", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/shell-preview/table");
   const table = page.getByRole("table", { name: "고객 목록" });
   await table.getByRole("button", { name: "등록일" }).click();
   await page.getByRole("button", { name: "다음", exact: true }).click();
-  const trigger = table.getByRole("button", { name: "모노 스튜디오", exact: true });
+  const trigger = table.getByRole("button", {
+    name: "모노 스튜디오",
+    exact: true,
+  });
   await trigger.click();
   const panel = page.getByRole("dialog", { name: "고객 정보" });
   await expect(panel).toHaveCSS("width", "400px");
@@ -20,19 +25,29 @@ test("opens a 400px panel, edits locally and preserves list query and page", asy
   await panel.getByRole("button", { name: "추가 정보 입력" }).click();
   await panel.getByRole("textbox", { name: "메모 (선택)" }).fill("예시 메모");
   await panel.getByRole("button", { name: "저장하기" }).click();
-  await expect(panel.getByRole("status")).toContainText("예시 정보를 저장했어요.");
+  await expect(panel.getByRole("status")).toContainText(
+    "예시 정보를 저장했어요.",
+  );
   await expect(panel.getByText("예시 메모", { exact: true })).toBeVisible();
   await panel.getByRole("button", { name: "상세 패널 닫기" }).click();
   await expect(panel).not.toBeVisible();
   await expect(trigger).toBeFocused();
-  await expect(table.getByRole("columnheader", { name: "등록일" })).toHaveAttribute("aria-sort", "ascending");
+  await expect(
+    table.getByRole("columnheader", { name: "등록일" }),
+  ).toHaveAttribute("aria-sort", "ascending");
   await expect(page.getByText("2 / 2", { exact: true })).toBeVisible();
-  await expect(table.getByRole("row").filter({ hasText: "모노 스튜디오" })).toContainText("새 담당자");
+  await expect(
+    table.getByRole("row").filter({ hasText: "모노 스튜디오" }),
+  ).toContainText("새 담당자");
 });
 
-test("protects dirty edits on Escape and close, retains draft until discard", async ({ page }) => {
+test("protects dirty edits on Escape and close, retains draft until discard", async ({
+  page,
+}) => {
   await page.goto("/shell-preview/table");
-  const trigger = page.getByRole("table", { name: "고객 목록" }).getByRole("button", { name: "모노 스튜디오", exact: true });
+  const trigger = page
+    .getByRole("table", { name: "고객 목록" })
+    .getByRole("button", { name: "모노 스튜디오", exact: true });
   await trigger.click();
   const panel = page.getByRole("dialog", { name: "고객 정보" });
   await panel.getByRole("button", { name: "수정하기" }).click();
@@ -53,17 +68,25 @@ test("protects dirty edits on Escape and close, retains draft until discard", as
   await expect(panel).not.toBeVisible();
 });
 
-test("mobile panel fills the screen and clean Escape returns to filtered list", async ({ page }) => {
+test("mobile panel fills the screen and clean Escape returns to filtered list", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("/shell-preview/table");
   const search = page.getByRole("searchbox", { name: "고객 검색" });
   await search.fill("노스랩");
-  const trigger = page.getByRole("table", { name: "고객 목록" }).getByRole("button", { name: "노스랩", exact: true });
+  const trigger = page
+    .getByRole("table", { name: "고객 목록" })
+    .getByRole("button", { name: "노스랩", exact: true });
   await trigger.click();
   const panel = page.getByRole("dialog", { name: "고객 정보" });
   await expect(panel).toHaveCSS("width", "320px");
   await expect(panel).toHaveCSS("height", "720px");
-  expect(await panel.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+  expect(
+    await panel.evaluate(
+      (element) => element.scrollWidth <= element.clientWidth,
+    ),
+  ).toBe(true);
   await page.keyboard.press("Escape");
   await expect(panel).not.toBeVisible();
   await expect(search).toHaveValue("노스랩");

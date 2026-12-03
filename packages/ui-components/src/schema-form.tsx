@@ -3,7 +3,12 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "./button";
 import { Input, Select, Textarea } from "./fields";
-import { formPayload, getFormValue, isAdvancedField, validateForm } from "./form-model";
+import {
+  formPayload,
+  getFormValue,
+  isAdvancedField,
+  validateForm,
+} from "./form-model";
 import type { FormField, FormValues } from "./form-model";
 
 export type SchemaFormProps = {
@@ -19,7 +24,17 @@ export type SchemaFormProps = {
 };
 
 // The caller owns draft values and persistence. Server validation remains mandatory.
-export function SchemaForm({ label, fields, values, onChange, onSubmit, onCancel, busy = false, submitError, submitLabel = "저장하기" }: SchemaFormProps) {
+export function SchemaForm({
+  label,
+  fields,
+  values,
+  onChange,
+  onSubmit,
+  onCancel,
+  busy = false,
+  submitError,
+  submitLabel = "저장하기",
+}: SchemaFormProps) {
   const prefix = useId();
   const form = useRef<HTMLFormElement>(null);
   const [attempted, setAttempted] = useState(false);
@@ -45,40 +60,89 @@ export function SchemaForm({ label, fields, values, onChange, onSubmit, onCancel
       placeholder: field.placeholder,
       error: Object.hasOwn(errors, field.id) ? errors[field.id] : undefined,
       disabled: busy,
-      onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => onChange({ ...formPayload(fields, values), [field.id]: event.target.value }),
+      onChange: (
+        event: React.ChangeEvent<
+          HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+        >,
+      ) =>
+        onChange({
+          ...formPayload(fields, values),
+          [field.id]: event.target.value,
+        }),
     };
-    if (field.type === "select") return <Select key={field.id} {...props} options={field.options} />;
-    if (field.type === "textarea") return <Textarea key={field.id} {...props} rows={3} maxLength={field.maxLength} />;
-    return <Input key={field.id} {...props} type="text" maxLength={field.maxLength} />;
+    if (field.type === "select")
+      return <Select key={field.id} {...props} options={field.options} />;
+    if (field.type === "textarea")
+      return (
+        <Textarea
+          key={field.id}
+          {...props}
+          rows={3}
+          maxLength={field.maxLength}
+        />
+      );
+    return (
+      <Input
+        key={field.id}
+        {...props}
+        type="text"
+        maxLength={field.maxLength}
+      />
+    );
   }
 
   return (
-    <form ref={form} aria-label={label} className="erp-schema-form" noValidate aria-busy={busy || undefined} onSubmit={(event) => {
-      event.preventDefault();
-      if (busy) return;
-      setAttempted(true);
-      const invalid = validateForm(fields, values);
-      const first = fields.find((field) => Object.hasOwn(invalid, field.id));
-      if (first) {
-        if (isAdvancedField(first)) setExpanded(true);
-        setFocusRequest({ id: prefix + "-" + first.id });
-        return;
-      }
-      onSubmit(formPayload(fields, values));
-    }}>
+    <form
+      ref={form}
+      aria-label={label}
+      className="erp-schema-form"
+      noValidate
+      aria-busy={busy || undefined}
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (busy) return;
+        setAttempted(true);
+        const invalid = validateForm(fields, values);
+        const first = fields.find((field) => Object.hasOwn(invalid, field.id));
+        if (first) {
+          if (isAdvancedField(first)) setExpanded(true);
+          setFocusRequest({ id: prefix + "-" + first.id });
+          return;
+        }
+        onSubmit(formPayload(fields, values));
+      }}
+    >
       <div className="erp-form-fields">{basic.map(renderField)}</div>
       {advanced.length > 0 && (
         <>
-          <Button variant="text" className="erp-form-more" aria-expanded={expanded} aria-controls={prefix + "-advanced"} onClick={() => setExpanded((current) => !current)}>{expanded ? "추가 정보 접기" : "추가 정보 입력"}</Button>
+          <Button
+            variant="text"
+            className="erp-form-more"
+            aria-expanded={expanded}
+            aria-controls={prefix + "-advanced"}
+            onClick={() => setExpanded((current) => !current)}
+          >
+            {expanded ? "추가 정보 접기" : "추가 정보 입력"}
+          </Button>
           <div id={prefix + "-advanced"} hidden={!expanded}>
             <div className="erp-form-fields">{advanced.map(renderField)}</div>
           </div>
         </>
       )}
-      {submitError && <p role="alert" className="erp-form-error">{submitError}</p>}
+      {submitError && (
+        <p role="alert" className="erp-form-error">
+          {submitError}
+        </p>
+      )}
       <div className="erp-form-actions">
-        {onCancel && <Button variant="secondary" disabled={busy} onClick={onCancel}>취소</Button>}
-        <Button type="submit" loading={busy}>{submitLabel}</Button>
+        {onCancel && (
+          <Button variant="secondary" disabled={busy} onClick={onCancel}>
+            취소
+          </Button>
+        )}
+        <Button type="submit" loading={busy}>
+          {submitLabel}
+        </Button>
       </div>
     </form>
   );
