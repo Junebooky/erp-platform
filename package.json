@@ -1,0 +1,32 @@
+{
+  "name": "erp-platform",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.15.1",
+  "engines": {
+    "node": ">=24 <25",
+    "pnpm": ">=10 <11"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @erp/web dev",
+    "build": "pnpm --filter @erp/web build",
+    "start": "pnpm --filter @erp/web start",
+    "lint": "eslint .",
+    "typecheck": "pnpm --filter @erp/web typecheck",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "format:check": "prettier --check \"**/*.{ts,tsx,mjs,css}\"",
+    "format": "prettier --write \"**/*.{ts,tsx,mjs,css}\"",
+    "security:check": "node scripts/check-secrets.mjs",
+    "verify": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm security:check && pnpm build && pnpm test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.0.0",
+    "prettier": "^3.6.0",
+    "typescript": "~5.9.3",
+    "vitest": "^4.0.0"
+  }
+}
