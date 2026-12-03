@@ -70,6 +70,42 @@ async function signIn(page: Page, password: string) {
   await page.getByRole("button", { name: "로그인", exact: true }).click();
 }
 
+async function verifyProviderPassword(password: string) {
+  const response = await authRequest("token?grant_type=password", {
+    email,
+    password,
+  });
+  const result = (await response.json()) as {
+    access_token?: string;
+    error_code?: string;
+    user?: { email_confirmed_at?: string; is_anonymous?: boolean };
+  };
+  const verified = Boolean(
+    response.ok &&
+      result.access_token &&
+      result.user?.email_confirmed_at &&
+      !result.user.is_anonymous,
+  );
+  if (result.access_token) {
+    await fetch(base + "/auth/v1/logout?scope=local", {
+      method: "POST",
+      headers: {
+        apikey: publicKey,
+        Authorization: "Bearer " + result.access_token,
+      },
+    });
+  }
+  expect(
+    verified,
+    "Local provider password check: HTTP " +
+      response.status +
+      ", code " +
+      (result.error_code ?? "none") +
+      ", confirmed " +
+      Boolean(result.user?.email_confirmed_at),
+  ).toBe(true);
+}
+
 async function expectSignedIn(page: Page) {
   try {
     await expect(page).toHaveURL(/\/auth\/account$/, { timeout: 10000 });
@@ -134,6 +170,7 @@ test("real invite, confirmation, login, recovery and logout using local Auth and
   await page.reload();
   await enterPassword(page, first);
   await expect(page).toHaveURL(/\/auth\/login\?notice=password$/);
+  await verifyProviderPassword(first);
   await signIn(page, "wrong-password");
   await expect(
     page
@@ -168,6 +205,7 @@ test("real invite, confirmation, login, recovery and logout using local Auth and
   await page.goto(recovery);
   await enterPassword(page, second);
   await expect(page).toHaveURL(/\/auth\/login\?notice=password$/);
+  await verifyProviderPassword(second);
   await signIn(page, first);
   await expect(
     page

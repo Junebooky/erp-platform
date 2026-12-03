@@ -35,6 +35,15 @@ export async function login(
       !result.data.user?.email_confirmed_at ||
       result.data.user.is_anonymous
     ) {
+      if (process.env.ERP_AUTH_TEST_DIAGNOSTICS === "1") {
+        console.info("Local login rejection", {
+          status: result.error?.status,
+          code: result.error?.code,
+          hasSession: Boolean(result.data.session),
+          confirmed: Boolean(result.data.user?.email_confirmed_at),
+          anonymous: Boolean(result.data.user?.is_anonymous),
+        });
+      }
       await clearLocalAuthCookies();
       return { error: "이메일 또는 비밀번호가 맞지 않아요." };
     }

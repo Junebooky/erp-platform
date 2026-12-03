@@ -46,6 +46,8 @@ jobs:
           echo "ERP_AUTH_TEST_ADMIN_KEY=$SERVICE_ROLE_KEY" >> "$GITHUB_ENV"
       - run: pnpm exec playwright install --with-deps chromium
       - name: Real local authentication browser tests
+        env:
+          ERP_AUTH_TEST_DIAGNOSTICS: "1"
         run: pnpm exec playwright test --config playwright.auth.config.ts
       - name: Stop disposable stack
         if: always()
