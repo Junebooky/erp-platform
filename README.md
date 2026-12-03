@@ -1,6 +1,6 @@
 # ERP Platform
 
-하나의 공통 엔진으로 기업별 ERP를 구성하는 플랫폼. 현재 Phase 00 기반 구축 중이며 실제 ERP 기능은 아직 제공하지 않습니다.
+하나의 공통 엔진으로 기업별 ERP를 구성하는 플랫폼. Phase 00–01 기반 구현 및 Phase 02-A 데이터 기반 검토 중입니다. 실제 ERP 기능은 아직 제공하지 않습니다.
 
 - [개발 규칙](AGENTS.md)
 - [마스터 설계](docs/MASTER_BLUEPRINT.md)
@@ -22,3 +22,6 @@ Phase 01-D: `/shell-preview/table`에서 가상 데이터로 공통 테이블을
 Phase 01-E: `/shell-preview/table`에서 고객명을 눌러 상세 패널 및 공통 입력 양식을 검수합니다. 예시 편집은 메모리에만 유지됩니다.
 
 Phase 01-F: `/shell-preview/views`에서 동일한 가상 데이터의 테이블·칸반·캘린더·카드 전환을 검수합니다. 캘린더는 등록일 기준이며 좁은 화면은 일정 목록으로 표시합니다.
+
+## Phase 02-A DB 검수
+[데이터 기반 명세](docs/TENANT_DATA_FOUNDATION.md). 전용 개발 체크아웃에서만 Docker와 고정 Supabase CLI를 사용하세요. CI는 일회용 로컬 DB에 마이그레이션을 적용하고 pgTAP으로 검사합니다. 운영 프로젝트 연결·원격 reset·push 금지. 실제 고객 데이터 없음.

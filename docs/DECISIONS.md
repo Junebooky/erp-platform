@@ -20,5 +20,6 @@
 | APPROVAL-01-E | SchemaForm · 우측 400px 상세 패널 · 미저장 보호 | UI_COMPONENTS.md |
 | APPROVAL-01-F | Universal Data Views · 4뷰 선택 · 기존 상세 패널 재사용 | UI_COMPONENTS.md |
 | APPROVAL-01-G | UI 품질 검수 · 접근성 · 반응형 · 필요한 보완 | UI_COMPONENTS.md |
+| APPROVAL-02-A | Tenant & Data Foundation · 기본 차단 RLS · 격리 테스트 · 운영 연결 금지 | TENANT_DATA_FOUNDATION.md |
 
 세부 수치, 예시 데이터, 공급업체 플랜, 구현 시안은 별도 명시 승인이 없는 한 후보/검증 대상이다.
