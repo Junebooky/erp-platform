@@ -1,0 +1,3 @@
+# Universal Module Engine V0.1 — ADR-007
+승인: Metadata + Code Hybrid; 개별 모듈 + 산업 패키지 + AI 추천; 의존성 자동 분석 후 관리자 확인; 공식 모듈과 기업별 설정 분리; 버전·테스트·단계별 승인; 공식 모듈 우선 후 외부 생태계.
+Core는 비활성화 불가. 공통 업무/산업/연동/AI 모듈 분리. Manifest: ID, version, compatibility, required/optional/conflict, schema, UI, permissions, rules, events, optional analytics/AI tools, config, tests/migrations. 순환/충돌 차단. Entitlement, Activation, Authorization, Business Rules 각각 검증. 설치 영향 분석 → Sandbox → 승인 → 활성화. 설치와 권한 부여 분리. 공식 스키마는 배포에서 관리, Tenant 설치마다 DDL 금지. 중복 설치 방지. 비활성화와 영구 삭제 분리; 기존 데이터 보존, 의존성·진행 업무·자동화·토큰 검토. Patch/Minor/Major 및 호환성, 기업별 override 유지, 복구 계획. 고객 전용 fork 및 임의 코드 실행 금지. Marketplace는 초기 범위 외.
