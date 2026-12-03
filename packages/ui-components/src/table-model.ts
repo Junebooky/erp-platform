@@ -27,7 +27,10 @@ export type TableQuery = {
 };
 
 export const normalizeTableText = (value: TableValue) =>
-  String(value ?? "").normalize("NFKC").trim().toLocaleLowerCase("ko-KR");
+  String(value ?? "")
+    .normalize("NFKC")
+    .trim()
+    .toLocaleLowerCase("ko-KR");
 
 export function queryTable<T>(
   rows: readonly T[],
@@ -37,26 +40,51 @@ export function queryTable<T>(
   const search = normalizeTableText(query.search);
   const searchable = columns.filter((column) => column.searchable);
   const filtered = rows.filter((row) => {
-    if (search && !searchable.some((column) => normalizeTableText(column.value(row)).includes(search))) return false;
+    if (
+      search &&
+      !searchable.some((column) =>
+        normalizeTableText(column.value(row)).includes(search),
+      )
+    )
+      return false;
     return columns.every((column) => {
       const filter = query.filters[column.id];
-      return filter === undefined || filter === "" || String(column.value(row) ?? "") === filter;
+      return (
+        filter === undefined ||
+        filter === "" ||
+        String(column.value(row) ?? "") === filter
+      );
     });
   });
   const sort = query.sort;
-  const column = columns.find((item) => item.id === sort?.columnId && item.sortable);
+  const column = columns.find(
+    (item) => item.id === sort?.columnId && item.sortable,
+  );
   if (sort && column) {
     filtered.sort((a, b) => {
       const x = column.value(a);
       const y = column.value(b);
       if (x == null) return y == null ? 0 : 1;
       if (y == null) return -1;
-      const comparison = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "ko-KR", { numeric: true });
+      const comparison =
+        typeof x === "number" && typeof y === "number"
+          ? x - y
+          : String(x).localeCompare(String(y), "ko-KR", { numeric: true });
       return sort.direction === "asc" ? comparison : -comparison;
     });
   }
-  const pageSize = Number.isFinite(query.pageSize) ? Math.max(1, Math.floor(query.pageSize)) : 10;
+  const pageSize = Number.isFinite(query.pageSize)
+    ? Math.max(1, Math.floor(query.pageSize))
+    : 10;
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
-  const page = Math.min(pageCount - 1, Math.max(0, Number.isFinite(query.page) ? Math.floor(query.page) : 0));
-  return { rows: filtered.slice(page * pageSize, (page + 1) * pageSize), total: filtered.length, page, pageCount };
+  const page = Math.min(
+    pageCount - 1,
+    Math.max(0, Number.isFinite(query.page) ? Math.floor(query.page) : 0),
+  );
+  return {
+    rows: filtered.slice(page * pageSize, (page + 1) * pageSize),
+    total: filtered.length,
+    page,
+    pageCount,
+  };
 }
