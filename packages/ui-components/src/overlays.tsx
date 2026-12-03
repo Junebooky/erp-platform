@@ -4,7 +4,14 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Button } from "./button";
 
-export function Dialog({open, onOpenChange, title, description, children, footer}: {
+export function Dialog({
+  open,
+  onOpenChange,
+  title,
+  description,
+  children,
+  footer,
+}: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
@@ -22,31 +29,65 @@ export function Dialog({open, onOpenChange, title, description, children, footer
     else if (!open && el.open) el.close();
   }, [open]);
   return (
-    <dialog ref={ref} className="erp-dialog" aria-labelledby={titleId}
+    <dialog
+      ref={ref}
+      className="erp-dialog"
+      aria-labelledby={titleId}
       aria-describedby={description ? descId : undefined}
-      onCancel={event => {event.preventDefault(); onOpenChange(false);}}>
+      onCancel={(event) => {
+        event.preventDefault();
+        onOpenChange(false);
+      }}
+    >
       <h2 id={titleId}>{title}</h2>
       {description && <p id={descId}>{description}</p>}
       {children}
-      <div className="erp-dialog-footer">{footer ?? <Button variant="secondary" onClick={() => onOpenChange(false)}>닫기</Button>}</div>
+      <div className="erp-dialog-footer">
+        {footer ?? (
+          <Button variant="secondary" onClick={() => onOpenChange(false)}>
+            닫기
+          </Button>
+        )}
+      </div>
     </dialog>
   );
 }
 
-export function Tooltip({label, children}: {label: string; children: ReactNode}) {
+export function Tooltip({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) {
   const id = useId();
   const [visible, setVisible] = useState(false);
   return (
-    <span className="erp-tooltip-wrap" onMouseEnter={() => setVisible(true)}
-      onMouseLeave={() => setVisible(false)} onFocus={() => setVisible(true)}
-      onBlur={() => setVisible(false)} onKeyDown={e => {if(e.key === "Escape") setVisible(false);}}>
-      <span className="erp-tooltip-trigger" aria-describedby={id}>{children}</span>
-      <span id={id} role="tooltip" className="erp-tooltip" hidden={!visible}>{label}</span>
+    <span
+      className="erp-tooltip-wrap"
+      onMouseEnter={() => setVisible(true)}
+      onMouseLeave={() => setVisible(false)}
+      onFocus={() => setVisible(true)}
+      onBlur={() => setVisible(false)}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setVisible(false);
+      }}
+    >
+      <span className="erp-tooltip-trigger" aria-describedby={id}>
+        {children}
+      </span>
+      <span id={id} role="tooltip" className="erp-tooltip" hidden={!visible}>
+        {label}
+      </span>
     </span>
   );
 }
 
-export function Toast({message, onDismiss, tone = "success"}: {
+export function Toast({
+  message,
+  onDismiss,
+  tone = "success",
+}: {
   message: string;
   onDismiss: () => void;
   tone?: "success" | "error";
@@ -54,7 +95,14 @@ export function Toast({message, onDismiss, tone = "success"}: {
   return (
     <div className={`erp-toast erp-toast--${tone}`} hidden={!message}>
       <span role={tone === "error" ? "alert" : "status"}>{message}</span>
-      <button type="button" className="erp-icon-button" aria-label="알림 닫기" onClick={onDismiss}>×</button>
+      <button
+        type="button"
+        className="erp-icon-button"
+        aria-label="알림 닫기"
+        onClick={onDismiss}
+      >
+        ×
+      </button>
     </div>
   );
 }
