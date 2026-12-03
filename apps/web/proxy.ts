@@ -12,13 +12,19 @@ export async function proxy(request: NextRequest) {
       cookies: {
         getAll: () => request.cookies.getAll(),
         setAll: (values) => {
-          for (const { name, value } of values) request.cookies.set(name, value);
+          for (const { name, value } of values)
+            request.cookies.set(name, value);
           response = NextResponse.next({ request });
-          for (const { name, value, options } of values) response.cookies.set(name, value, options);
+          for (const { name, value, options } of values)
+            response.cookies.set(name, value, options);
         },
       },
     });
-    try { await client.auth.getUser(); } catch { /* Page independently denies access. */ }
+    try {
+      await client.auth.getUser();
+    } catch {
+      /* Page independently denies access. */
+    }
   }
   response.headers.set("Cache-Control", "private, no-store");
   response.headers.set("Referrer-Policy", "no-referrer");

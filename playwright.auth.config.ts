@@ -10,6 +10,7 @@ export default defineConfig({
   use: { baseURL: "http://127.0.0.1:3000", ...devices["Desktop Chrome"] },
   webServer: {
     command: "pnpm --filter @erp/web start --hostname 127.0.0.1",
+    env: { ERP_AUTH_TEST_ADMIN_KEY: "" },
     url: "http://127.0.0.1:3000",
     reuseExistingServer: false,
     timeout: 120000,

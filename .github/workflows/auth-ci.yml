@@ -25,8 +25,8 @@ jobs:
         with:
           version: 2.122.1
       - run: npm install --global pnpm@10.15.1
-      - name: Install auth SDK candidates
-        run: pnpm --filter @erp/web add --save-exact @supabase/ssr@0.12.7 @supabase/supabase-js@2
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
       - name: Build web application
         run: pnpm build
       - name: Start isolated local Auth and email capture

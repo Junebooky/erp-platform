@@ -1,11 +1,22 @@
 import { expect, it } from "vitest";
-import { localAuthConfig, validLink, validPassword, isEmail } from "../../apps/web/lib/auth/config";
+import {
+  localAuthConfig,
+  validLink,
+  validPassword,
+  isEmail,
+} from "../../apps/web/lib/auth/config";
 
 it("fails closed outside explicitly configured loopback auth", () => {
-  const local = { ERP_AUTH_LOCAL: "1", ERP_AUTH_URL: "http://127.0.0.1:54321", ERP_AUTH_PUBLIC_KEY: "fixture" };
+  const local = {
+    ERP_AUTH_LOCAL: "1",
+    ERP_AUTH_URL: "http://127.0.0.1:54321",
+    ERP_AUTH_PUBLIC_KEY: "fixture",
+  };
   expect(localAuthConfig(local)?.url).toBe(local.ERP_AUTH_URL);
   expect(localAuthConfig({ ...local, ERP_AUTH_LOCAL: "0" })).toBeNull();
-  expect(localAuthConfig({ ...local, ERP_AUTH_URL: "https://example.invalid" })).toBeNull();
+  expect(
+    localAuthConfig({ ...local, ERP_AUTH_URL: "https://example.invalid" }),
+  ).toBeNull();
   expect(localAuthConfig({ ...local, ERP_AUTH_PUBLIC_KEY: "" })).toBeNull();
 });
 it("accepts only invite/recovery tokens and bounded passwords", () => {
