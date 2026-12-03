@@ -27,14 +27,6 @@ jobs:
           supabase db reset --help
           supabase test db --help
           supabase db advisors --help
-      - name: Temporary generate initial migration with CLI
-        run: |
-          supabase migration new tenant_foundation
-          migration="$(find supabase/migrations -maxdepth 1 -name '*_tenant_foundation.sql' -type f)"
-          test "$(printf '%s\n' "$migration" | wc -l)" -eq 1
-          test -f "$migration"
-          cp supabase/schema-drafts/tenant_foundation.sql "$migration"
-          printf 'GENERATED_MIGRATION:%s\n' "$migration"
       - name: Start disposable local Supabase database
         run: supabase db start
       - name: Reset local database and apply migrations
