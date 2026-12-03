@@ -4,6 +4,7 @@ import { useState } from "react";
 import {
   Button,
   DataTable,
+  DataViews,
   DetailPanel,
   SchemaForm,
   Select,
@@ -14,10 +15,12 @@ import {
 } from "@erp/ui-components";
 import type {
   DataColumn,
+  DataTableProps,
   FormField,
   FormValues,
   SchemaFormProps,
   StatusTone,
+  ViewSchema,
 } from "@erp/ui-components";
 
 type Customer = {
@@ -160,7 +163,20 @@ function PanelForm(props: Omit<SchemaFormProps, "onCancel">) {
   return <SchemaForm {...props} onCancel={requestClose} />;
 }
 
-export function TablePreview() {
+const viewSchema: ViewSchema<Customer> = {
+  views: ["table", "kanban", "calendar", "card"],
+  title: (row) => row.name,
+  meta: (row) => row.owner + " · " + row.date,
+  status: (row) => <Status tone={tones[row.status]}>{row.status}</Status>,
+  kanban: { groups: Object.keys(tones).map((status) => ({ id: status, label: status })), getGroup: (row) => row.status },
+  calendar: { initialMonth: "2026-12", getDate: (row) => row.date },
+};
+
+function MultiViewPreview(props: DataTableProps<Customer>) {
+  return <DataViews {...props} schema={viewSchema} />;
+}
+
+export function TablePreview({ multiView = false }: { multiView?: boolean }) {
   const [customers, setCustomers] = useState(records);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
@@ -204,12 +220,13 @@ export function TablePreview() {
   const [mode, setMode] = useState<"ready" | "empty" | "loading" | "error">(
     "ready",
   );
+  const View = multiView ? MultiViewPreview : DataTable<Customer>;
   return (
     <div className="min-w-0 space-y-4">
       <header>
-        <h1 className="text-[1.375rem] font-semibold">공통 테이블</h1>
+        <h1 className="text-[1.375rem] font-semibold">{multiView ? "공통 데이터 뷰" : "공통 테이블"}</h1>
         <p className="text-erp-secondary">
-          예시 고객 목록으로 검색과 정렬을 확인해 보세요.
+          {multiView ? "같은 정보를 업무에 맞는 보기 방식으로 확인해 보세요. 캘린더는 등록일 기준이에요." : "예시 고객 목록으로 검색과 정렬을 확인해 보세요."}
         </p>
       </header>
       <div className="max-w-[220px]">
@@ -225,7 +242,7 @@ export function TablePreview() {
           ]}
         />
       </div>
-      <DataTable
+      <View
         key={mode}
         label="고객 목록"
         rows={mode === "empty" ? [] : customers}

@@ -9,3 +9,5 @@ export * from "./table-model";
 export * from "./form-model";
 export * from "./schema-form";
 export * from "./detail-panel";
+export * from "./view-model";
+export * from "./data-views";

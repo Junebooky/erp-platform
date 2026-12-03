@@ -10,6 +10,7 @@ export default async function ShellPreviewPage({
 }) {
   const { section = [] } = await params;
   if (section.length > 1) notFound();
+  if (section[0] === "views") return <TablePreview multiView />;
   if (section[0] === "table") return <TablePreview />;
   if (section[0] === "components") return <DesignPreview embedded />;
   if (section[0] === "tokens") {

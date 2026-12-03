@@ -1,0 +1,158 @@
+.erp-data-views {
+  display: grid;
+  gap: var(--erp-gap-3);
+  min-width: 0;
+}
+.erp-view-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--erp-gap-1);
+  justify-self: start;
+}
+.erp-view-switch .erp-button[aria-pressed="true"] {
+  background: var(--erp-primary-selected);
+  color: var(--erp-primary);
+}
+.erp-view-toolbar {
+  background: var(--erp-surface);
+  border: 1px solid var(--erp-border);
+  border-radius: var(--erp-radius);
+}
+.erp-view-count,
+.erp-view-meta {
+  color: var(--erp-secondary);
+  overflow-wrap: anywhere;
+}
+.erp-view-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: var(--erp-gap-3);
+}
+.erp-view-card {
+  display: grid;
+  gap: var(--erp-gap-1);
+  align-content: start;
+  min-width: 0;
+  padding: var(--erp-gap-3);
+  border: 1px solid var(--erp-border);
+  border-radius: var(--erp-radius);
+  background: var(--erp-surface);
+}
+.erp-view-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+  font-weight: 650;
+}
+button.erp-view-title {
+  color: var(--erp-primary);
+  cursor: pointer;
+  min-height: var(--erp-button-height);
+}
+.erp-kanban {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(200px, 1fr);
+  gap: var(--erp-gap-3);
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 2px;
+}
+.erp-kanban-column {
+  display: grid;
+  align-content: start;
+  gap: var(--erp-gap-2);
+  min-width: 0;
+  padding: var(--erp-gap-2);
+  background: var(--erp-background);
+  border: 1px solid var(--erp-border);
+  border-radius: var(--erp-radius);
+}
+.erp-kanban-column h3 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--erp-gap-1);
+  font-weight: 650;
+}
+.erp-kanban-column h3 span {
+  color: var(--erp-secondary);
+  font-weight: 400;
+}
+.erp-calendar {
+  display: grid;
+  gap: var(--erp-gap-3);
+  min-width: 0;
+}
+.erp-calendar-header,
+.erp-calendar-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--erp-gap-2);
+}
+.erp-calendar-header h3,
+.erp-calendar-undated h3 {
+  font-size: var(--erp-section-size);
+  font-weight: 650;
+}
+.erp-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border: 1px solid var(--erp-border);
+  border-radius: var(--erp-radius);
+  background: var(--erp-surface);
+  overflow: hidden;
+}
+.erp-calendar-weekday {
+  text-align: center;
+  padding: var(--erp-gap-2);
+  color: var(--erp-secondary);
+}
+.erp-calendar-day {
+  display: grid;
+  align-content: start;
+  gap: var(--erp-gap-1);
+  min-height: 88px;
+  min-width: 0;
+  padding: var(--erp-gap-1);
+  border-top: 1px solid var(--erp-border);
+  border-right: 1px solid var(--erp-border);
+}
+.erp-calendar-day[data-blank="true"] {
+  background: var(--erp-background);
+}
+.erp-calendar-day .erp-view-card {
+  padding: var(--erp-gap-1);
+}
+.erp-calendar-day .erp-view-title {
+  font-size: var(--erp-text-size);
+}
+.erp-calendar-day .erp-view-meta {
+  font-size: var(--erp-caption-size);
+}
+.erp-calendar-agenda {
+  display: none;
+}
+.erp-calendar-undated {
+  display: grid;
+  gap: var(--erp-gap-2);
+}
+.erp-data-views :is(button, [tabindex]):focus-visible {
+  outline: 2px solid var(--erp-focus);
+  outline-offset: -2px;
+}
+@media (max-width: 1023px) {
+  .erp-calendar-grid {
+    display: none;
+  }
+  .erp-calendar-agenda {
+    display: grid;
+    gap: var(--erp-gap-3);
+  }
+  .erp-calendar-agenda h4 {
+    margin-bottom: var(--erp-gap-1);
+    font-weight: 600;
+  }
+}

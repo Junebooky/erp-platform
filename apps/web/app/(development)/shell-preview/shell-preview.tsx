@@ -29,6 +29,12 @@ const groups: readonly ShellGroup[] = [
         icon: "list",
       },
       {
+        id: "views",
+        label: "공통 데이터 뷰",
+        href: "/shell-preview/views",
+        icon: "calendar",
+      },
+      {
         id: "components",
         label: "기본 컴포넌트",
         href: "/shell-preview/components",
