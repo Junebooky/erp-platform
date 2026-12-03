@@ -121,5 +121,7 @@ test("selected view remains visibly distinct after click and table dates do not 
     await expect(button).toHaveAttribute("aria-pressed", "true");
     await expect(button).toHaveCSS("background-color", "rgb(232, 243, 241)");
   }
-  await expect(page.getByRole("cell", { name: "2026-12-03", exact: true })).toHaveCSS("white-space", "nowrap");
+  await expect(
+    page.getByRole("cell", { name: "2026-12-03", exact: true }),
+  ).toHaveCSS("white-space", "nowrap");
 });
