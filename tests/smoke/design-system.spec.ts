@@ -113,11 +113,6 @@ test("narrow layouts and reduced motion preserve usable controls", async ({
   const bounds = await input.boundingBox();
   expect(bounds?.height).toBeGreaterThanOrEqual(44);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  expect(
-    await page.evaluate(() =>
-      getComputedStyle(document.documentElement)
-        .getPropertyValue("--erp-motion")
-        .trim(),
-    ),
-  ).toBe("0ms");
+  const button = page.locator(".erp-button").first();
+  await expect(button).toHaveCSS("transition-duration", "0s");
 });

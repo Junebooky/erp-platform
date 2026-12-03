@@ -16,9 +16,8 @@ export function visibleShellGroups(groups: readonly ShellGroup[]) {
   return groups.filter((group) => group.items.length > 0);
 }
 
-export function activeShellItem(
-  groups: readonly ShellGroup[],
-  href: string,
-) {
-  return groups.flatMap((group) => group.items).find((item) => item.href === href);
+export function activeShellItem(groups: readonly ShellGroup[], href: string) {
+  return groups
+    .flatMap((group) => group.items)
+    .find((item) => item.href === href);
 }

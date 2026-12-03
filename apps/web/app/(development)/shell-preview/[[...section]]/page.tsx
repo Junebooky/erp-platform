@@ -2,7 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DesignPreview } from "../../design-system/design-preview";
 
-export default async function ShellPreviewPage({ params }: { params: Promise<{ section?: string[] }> }) {
+export default async function ShellPreviewPage({
+  params,
+}: {
+  params: Promise<{ section?: string[] }>;
+}) {
   const { section = [] } = await params;
   if (section.length > 1) notFound();
   if (section[0] === "components") return <DesignPreview embedded />;
@@ -17,14 +21,22 @@ export default async function ShellPreviewPage({ params }: { params: Promise<{ s
             ["배경", "var(--erp-background)", "#F5F6F8"],
             ["콘텐츠", "var(--erp-surface)", "#FFFFFF"],
           ].map(([label, color, value]) => (
-            <div key={label} className="rounded-erp border border-erp-border bg-erp-surface p-3">
-              <div className="mb-2 h-12 rounded-erp border border-erp-border" style={{ background: color }} />
+            <div
+              key={label}
+              className="rounded-erp border border-erp-border bg-erp-surface p-3"
+            >
+              <div
+                className="mb-2 h-12 rounded-erp border border-erp-border"
+                style={{ background: color }}
+              />
               <p className="font-semibold">{label}</p>
               <p className="text-erp-secondary">{value}</p>
             </div>
           ))}
         </div>
-        <p className="text-erp-secondary">Pretendard · Compact · 기본 12px · 모서리 10px</p>
+        <p className="text-erp-secondary">
+          Pretendard · Compact · 기본 12px · 모서리 10px
+        </p>
       </div>
     );
   }
@@ -32,13 +44,22 @@ export default async function ShellPreviewPage({ params }: { params: Promise<{ s
   return (
     <div className="max-w-[760px] space-y-4">
       <h1 className="text-[1.375rem] font-semibold">화면 구성 미리보기</h1>
-      <p className="text-erp-secondary">왼쪽 메뉴에서 디자인 규격과 기본 컴포넌트를 확인해 보세요.</p>
+      <p className="text-erp-secondary">
+        왼쪽 메뉴에서 디자인 규격과 기본 컴포넌트를 확인해 보세요.
+      </p>
       <div className="rounded-erp border border-erp-border bg-erp-surface p-4">
         <h2 className="mb-2 text-base font-semibold">공통 화면</h2>
         <p>메뉴를 접거나 펼쳐서 업무 공간을 넓게 사용할 수 있어요.</p>
-        <Link href="/shell-preview/components" className="erp-button erp-button--primary mt-3">기본 컴포넌트 보기</Link>
+        <Link
+          href="/shell-preview/components"
+          className="erp-button erp-button--primary mt-3"
+        >
+          기본 컴포넌트 보기
+        </Link>
       </div>
-      <p className="text-erp-secondary">개발 검수용 화면이에요. 실제 기업 정보와 업무 데이터는 연결되지 않아요.</p>
+      <p className="text-erp-secondary">
+        개발 검수용 화면이에요. 실제 기업 정보와 업무 데이터는 연결되지 않아요.
+      </p>
     </div>
   );
 }

@@ -1,10 +1,17 @@
 import { expect, it } from "vitest";
-import { activeShellItem, visibleShellGroups } from "../../packages/ui-components/src/shell-navigation";
+import {
+  activeShellItem,
+  visibleShellGroups,
+} from "../../packages/ui-components/src/shell-navigation";
 import type { ShellGroup } from "../../packages/ui-components/src/shell-navigation";
 
 const groups: ShellGroup[] = [
   { id: "empty", label: "빈 그룹", items: [] },
-  { id: "work", label: "업무", items: [{ id: "home", label: "홈", href: "/home", icon: "home" }] },
+  {
+    id: "work",
+    label: "업무",
+    items: [{ id: "home", label: "홈", href: "/home", icon: "home" }],
+  },
 ];
 
 it("removes empty menu groups without changing supplied items", () => {

@@ -34,7 +34,11 @@ export function DesignPreview({ embedded = false }: { embedded?: boolean }) {
   const [recovered, setRecovered] = useState(false);
 
   return (
-    <Container className={embedded ? "max-w-[920px]" : "mx-auto max-w-[920px] px-4 py-8 sm:px-6"}>
+    <Container
+      className={
+        embedded ? "max-w-[920px]" : "mx-auto max-w-[920px] px-4 py-8 sm:px-6"
+      }
+    >
       <header className="mb-6">
         <p className="text-erp-secondary">개발용 미리보기 · 예시 데이터</p>
         <h1 className="text-[1.375rem] font-semibold">디자인 시스템</h1>
