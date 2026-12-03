@@ -70,6 +70,32 @@ async function signIn(page: Page, password: string) {
   await page.getByRole("button", { name: "로그인", exact: true }).click();
 }
 
+async function expectSignedIn(page: Page) {
+  try {
+    await expect(page).toHaveURL(/\/auth\/account$/, { timeout: 10000 });
+    await expect(
+      page.getByRole("heading", { name: "로그인했어요" }),
+    ).toBeVisible();
+  } catch {
+    // Only fixed diagnostic flags; never print email links, passwords or tokens.
+    const cookies = await page.context().cookies();
+    const diagnostic = {
+      path: new URL(page.url()).pathname,
+      cookieCount: cookies.filter((c) => c.name.startsWith("erp-local-auth"))
+        .length,
+      credentialError: await page
+        .getByText("이메일 또는 비밀번호가 맞지 않아요.", { exact: true })
+        .isVisible(),
+      genericError: await page
+        .getByText("요청을 처리하지 못했어요. 다시 시도해 주세요.", {
+          exact: true,
+        })
+        .isVisible(),
+    };
+    throw new Error("Login verification failed: " + JSON.stringify(diagnostic));
+  }
+}
+
 test("protected route denies unauthenticated and forged cookies; signup disabled", async ({
   page,
   context,
@@ -115,9 +141,7 @@ test("real invite, confirmation, login, recovery and logout using local Auth and
       .filter({ hasText: "이메일 또는 비밀번호가 맞지 않아요." }),
   ).toBeVisible();
   await signIn(page, first);
-  await expect(
-    page.getByRole("heading", { name: "로그인했어요" }),
-  ).toBeVisible();
+  await expectSignedIn(page);
   await expect(
     page.getByText("아직 업무 공간에 접근할 수 없어요.", { exact: false }),
   ).toBeVisible();
@@ -151,9 +175,7 @@ test("real invite, confirmation, login, recovery and logout using local Auth and
       .filter({ hasText: "이메일 또는 비밀번호가 맞지 않아요." }),
   ).toBeVisible();
   await signIn(page, second);
-  await expect(
-    page.getByRole("heading", { name: "로그인했어요" }),
-  ).toBeVisible();
+  await expectSignedIn(page);
   await page.getByRole("button", { name: "로그아웃" }).click();
   await page.goto(recovery);
   await enterPassword(page, first);

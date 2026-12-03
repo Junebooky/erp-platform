@@ -9,7 +9,7 @@ import {
 } from "../../lib/auth/config";
 import { authClient, clearLocalAuthCookies } from "../../lib/auth/server";
 
-type AuthResult = { error?: string; message?: string };
+type AuthResult = { error?: string; message?: string; signedIn?: boolean };
 const field = (data: FormData, key: string) => {
   const value = data.get(key);
   return typeof value === "string" ? value : "";
@@ -31,6 +31,7 @@ export async function login(
     const result = await client.auth.signInWithPassword({ email, password });
     if (
       result.error ||
+      !result.data.session ||
       !result.data.user?.email_confirmed_at ||
       result.data.user.is_anonymous
     ) {
@@ -41,7 +42,8 @@ export async function login(
     await clearLocalAuthCookies();
     return generic;
   }
-  redirect("/auth/account");
+  // Allow the browser to commit the action response cookies before navigation.
+  return { signedIn: true };
 }
 
 export async function requestRecovery(

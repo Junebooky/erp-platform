@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 import { Button, Input } from "@erp/ui-components";
 import { finishLink, login, requestRecovery } from "./actions";
@@ -20,6 +20,9 @@ export function AuthForm({ mode, token, type }: Props) {
         ? requestRecovery
         : finishLink;
   const [state, submit, pending] = useActionState(action, {});
+  useEffect(() => {
+    if (state.signedIn) window.location.replace("/auth/account");
+  }, [state.signedIn]);
   const password = mode !== "recovery";
   return (
     <form action={submit} className="space-y-4">
@@ -79,7 +82,11 @@ export function AuthForm({ mode, token, type }: Props) {
         </p>
       )}
       {state.message && <p role="status">{state.message}</p>}
-      <Button type="submit" className="w-full" loading={pending}>
+      <Button
+        type="submit"
+        className="w-full"
+        loading={pending || Boolean(state.signedIn)}
+      >
         {mode === "login"
           ? "로그인"
           : mode === "recovery"
