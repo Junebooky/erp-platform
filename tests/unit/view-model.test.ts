@@ -1,13 +1,36 @@
 import { expect, it } from "vitest";
-import { availableViews, calendarViewRows, groupViewRows, monthCells, parseViewDate, shiftViewMonth } from "../../packages/ui-components/src/view-model";
+import {
+  availableViews,
+  calendarViewRows,
+  groupViewRows,
+  monthCells,
+  parseViewDate,
+  shiftViewMonth,
+} from "../../packages/ui-components/src/view-model";
 
 it("only exposes configured and supported views once", () => {
-  expect(availableViews(["table", "kanban", "calendar", "card", "table"], false, true)).toEqual(["table", "calendar", "card"]);
+  expect(
+    availableViews(
+      ["table", "kanban", "calendar", "card", "table"],
+      false,
+      true,
+    ),
+  ).toEqual(["table", "calendar", "card"]);
   expect(availableViews(["card"], true, true)).toEqual(["card"]);
 });
 it("keeps unknown statuses in a separate group without mutating rows", () => {
-  const rows = [{ id: 1, status: "open" }, { id: 2, status: "unknown" }];
-  const result = groupViewRows(rows, [{ id: "open", label: "진행" }, { id: "done", label: "완료" }], (row) => row.status);
+  const rows = [
+    { id: 1, status: "open" },
+    { id: 2, status: "unknown" },
+  ];
+  const result = groupViewRows(
+    rows,
+    [
+      { id: "open", label: "진행" },
+      { id: "done", label: "완료" },
+    ],
+    (row) => row.status,
+  );
   expect(result.groups.map((group) => group.rows)).toEqual([[rows[0]], []]);
   expect(result.other).toEqual([rows[1]]);
 });

@@ -2,11 +2,21 @@ export type ViewKind = "table" | "kanban" | "calendar" | "card";
 
 export type ViewGroup = { id: string; label: string };
 
-export function availableViews(views: readonly ViewKind[], hasGroups: boolean, hasDate: boolean) {
-  return [...new Set(views)].filter((view) => view !== "kanban" || hasGroups).filter((view) => view !== "calendar" || hasDate);
+export function availableViews(
+  views: readonly ViewKind[],
+  hasGroups: boolean,
+  hasDate: boolean,
+) {
+  return [...new Set(views)]
+    .filter((view) => view !== "kanban" || hasGroups)
+    .filter((view) => view !== "calendar" || hasDate);
 }
 
-export function groupViewRows<T>(rows: readonly T[], groups: readonly ViewGroup[], getGroup: (row: T) => string | null | undefined) {
+export function groupViewRows<T>(
+  rows: readonly T[],
+  groups: readonly ViewGroup[],
+  getGroup: (row: T) => string | null | undefined,
+) {
   const buckets = new Map(groups.map((group) => [group.id, [] as T[]]));
   const other: T[] = [];
   for (const row of rows) {
@@ -15,14 +25,20 @@ export function groupViewRows<T>(rows: readonly T[], groups: readonly ViewGroup[
     if (bucket) bucket.push(row);
     else other.push(row);
   }
-  return { groups: groups.map((group) => ({ ...group, rows: buckets.get(group.id)! })), other };
+  return {
+    groups: groups.map((group) => ({ ...group, rows: buckets.get(group.id)! })),
+    other,
+  };
 }
 
 // Civil dates only, not timestamps. UTC methods avoid local timezone shifts.
 export function parseViewDate(value: string | null | undefined) {
   if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   const date = new Date(value + "T00:00:00.000Z");
-  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value ? value : null;
+  return Number.isFinite(date.getTime()) &&
+    date.toISOString().slice(0, 10) === value
+    ? value
+    : null;
 }
 
 export function monthCells(month: string): (string | null)[] {
@@ -32,10 +48,15 @@ export function monthCells(month: string): (string | null)[] {
   const offset = date.getUTCDay();
   date.setUTCMonth(date.getUTCMonth() + 1, 0);
   const days = date.getUTCDate();
-  return Array.from({ length: Math.ceil((offset + days) / 7) * 7 }, (_, index) => {
-    const day = index - offset + 1;
-    return day >= 1 && day <= days ? month + "-" + String(day).padStart(2, "0") : null;
-  });
+  return Array.from(
+    { length: Math.ceil((offset + days) / 7) * 7 },
+    (_, index) => {
+      const day = index - offset + 1;
+      return day >= 1 && day <= days
+        ? month + "-" + String(day).padStart(2, "0")
+        : null;
+    },
+  );
 }
 
 export function shiftViewMonth(month: string, offset: number) {
@@ -48,7 +69,11 @@ export function shiftViewMonth(month: string, offset: number) {
   return parseViewDate(next + "-01") ? next : month;
 }
 
-export function calendarViewRows<T>(rows: readonly T[], month: string, getDate: (row: T) => string | null | undefined) {
+export function calendarViewRows<T>(
+  rows: readonly T[],
+  month: string,
+  getDate: (row: T) => string | null | undefined,
+) {
   const days = new Map<string, T[]>();
   const undated: T[] = [];
   let outside = 0;

@@ -168,7 +168,10 @@ const viewSchema: ViewSchema<Customer> = {
   title: (row) => row.name,
   meta: (row) => row.owner + " · " + row.date,
   status: (row) => <Status tone={tones[row.status]}>{row.status}</Status>,
-  kanban: { groups: Object.keys(tones).map((status) => ({ id: status, label: status })), getGroup: (row) => row.status },
+  kanban: {
+    groups: Object.keys(tones).map((status) => ({ id: status, label: status })),
+    getGroup: (row) => row.status,
+  },
   calendar: { initialMonth: "2026-12", getDate: (row) => row.date },
 };
 
@@ -224,9 +227,13 @@ export function TablePreview({ multiView = false }: { multiView?: boolean }) {
   return (
     <div className="min-w-0 space-y-4">
       <header>
-        <h1 className="text-[1.375rem] font-semibold">{multiView ? "공통 데이터 뷰" : "공통 테이블"}</h1>
+        <h1 className="text-[1.375rem] font-semibold">
+          {multiView ? "공통 데이터 뷰" : "공통 테이블"}
+        </h1>
         <p className="text-erp-secondary">
-          {multiView ? "같은 정보를 업무에 맞는 보기 방식으로 확인해 보세요. 캘린더는 등록일 기준이에요." : "예시 고객 목록으로 검색과 정렬을 확인해 보세요."}
+          {multiView
+            ? "같은 정보를 업무에 맞는 보기 방식으로 확인해 보세요. 캘린더는 등록일 기준이에요."
+            : "예시 고객 목록으로 검색과 정렬을 확인해 보세요."}
         </p>
       </header>
       <div className="max-w-[220px]">
