@@ -80,12 +80,12 @@ async function verifyProviderPassword(password: string) {
     error_code?: string;
     user?: { email_confirmed_at?: string; is_anonymous?: boolean };
   };
-  const verified = Boolean(
+  const confirmed = Boolean(result.user?.email_confirmed_at);
+  const verified =
     response.ok &&
-      result.access_token &&
-      result.user?.email_confirmed_at &&
-      !result.user.is_anonymous,
-  );
+    Boolean(result.access_token) &&
+    confirmed &&
+    !result.user?.is_anonymous;
   if (result.access_token) {
     await fetch(base + "/auth/v1/logout?scope=local", {
       method: "POST",
@@ -95,14 +95,10 @@ async function verifyProviderPassword(password: string) {
       },
     });
   }
+  const code = result.error_code ?? "none";
   expect(
     verified,
-    "Local provider password check: HTTP " +
-      response.status +
-      ", code " +
-      (result.error_code ?? "none") +
-      ", confirmed " +
-      Boolean(result.user?.email_confirmed_at),
+    `Local provider password check: HTTP ${response.status}, code ${code}, confirmed ${confirmed}`,
   ).toBe(true);
 }
 
@@ -153,6 +149,8 @@ test("protected route denies unauthenticated and forged cookies; signup disabled
     password: first,
   });
   expect(result.ok).toBe(false);
+  const denial = (await result.json()) as { error_code?: string };
+  expect(denial.error_code).toBe("signup_disabled");
 });
 
 test("real invite, confirmation, login, recovery and logout using local Auth and Mailpit", async ({

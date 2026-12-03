@@ -27,7 +27,9 @@ jwt_expiry = 300
 minimum_password_length = 12
 
 [auth.email]
-enable_signup = false
+# CLI v2 maps this flag to email provider availability, not signup alone.
+# Keep the provider enabled; [auth].enable_signup=false blocks public signup.
+enable_signup = true
 enable_confirmations = true
 
 [auth.email.template.invite]
