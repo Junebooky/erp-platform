@@ -12,6 +12,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "pnpm --filter @erp/web start --hostname 127.0.0.1",
+    env: { ERP_UI_PREVIEW: "1" },
     url: "http://127.0.0.1:3000",
     reuseExistingServer: false,
     timeout: 120000,

@@ -1,13 +1,27 @@
 @import "tailwindcss";
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+@import "@erp/design-system/tokens.css";
+@import "@erp/ui-components/styles.css";
+
+@theme inline {
+  --color-erp-primary: var(--erp-primary);
+  --color-erp-surface: var(--erp-surface);
+  --color-erp-background: var(--erp-background);
+  --color-erp-text: var(--erp-text);
+  --color-erp-secondary: var(--erp-secondary);
+  --color-erp-border: var(--erp-border);
+  --radius-erp: var(--erp-radius);
+}
 
 :root {
   color-scheme: light;
-  background: #f5f6f8;
-  color: #18232b;
-  font-family: system-ui, sans-serif;
-  font-size: 12px;
 }
 
 body {
   margin: 0;
+  background: var(--erp-background);
+  color: var(--erp-text);
+  font-family: var(--erp-font);
+  font-size: var(--erp-text-size);
+  line-height: 1.5;
 }
