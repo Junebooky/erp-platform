@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Button } from "./button";
 import { Checkbox, Input, Select } from "./fields";
-import { EmptyState, ErrorState, Skeleton } from "./states";
+import { EmptyState, ErrorState, PermissionState, Skeleton } from "./states";
 import { queryTable } from "./table-model";
 import type { TableColumn, TableFilter, TableQuery } from "./table-model";
 
@@ -12,7 +12,7 @@ export type DataColumn<T> = TableColumn<T> & {
   render?: (row: T) => ReactNode;
 };
 
-type TableState = "ready" | "loading" | "error";
+type TableState = "ready" | "loading" | "error" | "denied";
 
 export type DataTableProps<T> = {
   label: string;
@@ -57,6 +57,10 @@ function SelectAll({
       />
     </label>
   );
+}
+
+function readyRows<T>(state: TableState, rows: readonly T[]) {
+  return state === "ready" ? rows : [];
 }
 
 // Presentation only: supply already authorized rows and columns. Hiding a
@@ -108,7 +112,7 @@ export function DataTable<T>({
     page: pageSize ? query.page : 0,
     pageSize: pageSize ?? Math.max(1, rows.length),
   };
-  const result = queryTable(rows, columns, effectiveQuery);
+  const result = queryTable(readyRows(state, rows), columns, effectiveQuery);
   const pageIds = result.rows.map(getRowId);
   const selectedOnPage = pageIds.filter((rowId) => selected.includes(rowId));
   const allSelected =
@@ -186,7 +190,9 @@ export function DataTable<T>({
           )}
         </div>
       )}
-      {state === "loading" ? (
+      {state === "denied" ? (
+        <PermissionState />
+      ) : state === "loading" ? (
         <div className="erp-table-state">
           <Skeleton />
         </div>

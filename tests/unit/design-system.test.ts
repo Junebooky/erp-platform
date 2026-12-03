@@ -31,3 +31,13 @@ it("keeps primary and semantic text at WCAG AA contrast on white", () => {
     expect(ratio(color, "FFFFFF")).toBeGreaterThanOrEqual(4.5);
   expect(ratio("7C8996", "FFFFFF")).toBeGreaterThanOrEqual(3);
 });
+
+it("checks actual text tokens on every normal and selected surface", () => {
+  const css = readFileSync(new URL("../../packages/design-system/src/tokens.css", import.meta.url), "utf8");
+  const token = (name: string) => css.match(new RegExp("--erp-" + name + ": #([a-f0-9]{6});", "i"))![1];
+  for (const text of ["primary", "text", "secondary", "placeholder", "warning", "error"]) {
+    for (const surface of ["surface", "background", "primary-selected"]) {
+      expect(ratio(token(text), token(surface)), text + " / " + surface).toBeGreaterThanOrEqual(4.5);
+    }
+  }
+});

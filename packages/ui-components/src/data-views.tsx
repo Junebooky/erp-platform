@@ -6,7 +6,7 @@ import { Button } from "./button";
 import { Input, Select } from "./fields";
 import { DataTable } from "./data-table";
 import type { DataTableProps } from "./data-table";
-import { EmptyState, ErrorState, Skeleton } from "./states";
+import { EmptyState, ErrorState, PermissionState, Skeleton } from "./states";
 import { queryTable } from "./table-model";
 import {
   availableViews,
@@ -44,8 +44,10 @@ function RecordCard<T>({
   row,
   schema,
   onOpenRow,
+  compact = false,
 }: {
   row: T;
+  compact?: boolean;
   schema: ViewSchema<T>;
   onOpenRow?: (row: T) => void;
 }) {
@@ -63,7 +65,7 @@ function RecordCard<T>({
       ) : (
         <h3 className="erp-view-title">{schema.title(row)}</h3>
       )}
-      {schema.meta && <div className="erp-view-meta">{schema.meta(row)}</div>}
+      {!compact && schema.meta && <div className="erp-view-meta">{schema.meta(row)}</div>}
     </article>
   );
 }
@@ -94,10 +96,11 @@ function CalendarView<T>({
   const monthLabel = month.slice(0, 4) + "년 " + Number(month.slice(5)) + "월";
   const previous = shiftViewMonth(month, -1);
   const next = shiftViewMonth(month, 1);
-  const card = (row: T) => (
+  const card = (row: T, compact = false) => (
     <RecordCard
       key={getRowId(row)}
       row={row}
+      compact={compact}
       schema={schema}
       onOpenRow={onOpenRow}
     />
@@ -137,8 +140,8 @@ function CalendarView<T>({
           >
             {date && (
               <>
-                <time dateTime={date}>{Number(date.slice(8))}일</time>
-                {(days.get(date) ?? []).map(card)}
+                <time dateTime={date} aria-label={date}>{Number(date.slice(8))}일</time>
+                {(days.get(date) ?? []).map((row) => card(row, true))}
               </>
             )}
           </div>
@@ -155,7 +158,7 @@ function CalendarView<T>({
                 {Number(date.slice(5, 7))}월 {Number(date.slice(8))}일
               </time>
             </h4>
-            <div className="erp-view-cards">{records.map(card)}</div>
+            <div className="erp-view-cards">{records.map((row) => card(row))}</div>
           </section>
         ))}
       </div>
@@ -171,7 +174,7 @@ function CalendarView<T>({
       {undated.length > 0 && (
         <section className="erp-calendar-undated">
           <h3>날짜 확인 필요 ({undated.length})</h3>
-          <div className="erp-view-cards">{undated.map(card)}</div>
+          <div className="erp-view-cards">{undated.map((row) => card(row))}</div>
         </section>
       )}
     </section>
@@ -219,7 +222,7 @@ export function DataViews<T>({
       conditions[filter.columnId] ?? "",
     ]),
   );
-  const result = queryTable(rows, columns, {
+  const result = queryTable(state === "ready" ? rows : [], columns, {
     search: effectiveSearch,
     filters: effectiveFilters,
     page: 0,
@@ -251,7 +254,7 @@ export function DataViews<T>({
       aria-label={table.label + " 보기"}
       aria-busy={state === "loading" || undefined}
     >
-      {enabled.length > 1 && (
+      {state !== "denied" && enabled.length > 1 && (
         <div role="group" aria-label="보기 방식" className="erp-view-switch">
           {enabled.map((view) => (
             <Button
@@ -292,7 +295,9 @@ export function DataViews<T>({
           ))}
         </div>
       )}
-      {state === "loading" ? (
+      {state === "denied" ? (
+        <PermissionState />
+      ) : state === "loading" ? (
         <div className="erp-table-state">
           <Skeleton />
         </div>
@@ -317,9 +322,7 @@ export function DataViews<T>({
         />
       ) : (
         <>
-          <p className="erp-view-count" role="status">
-            {result.total}개 표시
-          </p>
+          {active !== "table" && <p className="erp-view-count" role="status">{result.total}개{active === "calendar" ? " 검색 결과" : " 표시"}</p>}
           {active === "table" && (
             <DataTable
               key={JSON.stringify([effectiveSearch, effectiveFilters])}

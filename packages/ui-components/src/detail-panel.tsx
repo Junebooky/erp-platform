@@ -8,7 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
-import type { ReactNode } from "react";
+import type { ReactNode, RefObject } from "react";
 import { Button } from "./button";
 
 export type DetailPanelProps = {
@@ -17,6 +17,7 @@ export type DetailPanelProps = {
   dirty?: boolean;
   busy?: boolean;
   onClose: () => void;
+  returnFocusRef?: RefObject<HTMLElement | null>;
   children: ReactNode;
 };
 
@@ -35,20 +36,30 @@ export function DetailPanel({
   dirty = false,
   busy = false,
   onClose,
+  returnFocusRef,
   children,
 }: DetailPanelProps) {
   const panel = useRef<HTMLDialogElement>(null);
   const continueButton = useRef<HTMLButtonElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
+  const opener = useRef<HTMLElement | null>(null);
   const titleId = useId();
   const [confirm, setConfirm] = useState(false);
 
   useEffect(() => {
     const element = panel.current;
     if (!element) return;
-    if (open && !element.open) element.showModal();
-    else if (!open && element.open) element.close();
-  }, [open]);
+    if (open && !element.open) {
+      opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      element.showModal();
+    } else if (!open && element.open) {
+      element.close();
+      const target = opener.current;
+      if (target?.isConnected && target.getClientRects().length) target.focus();
+      if (!target || document.activeElement !== target) returnFocusRef?.current?.focus();
+      opener.current = null;
+    }
+  }, [open, returnFocusRef]);
 
   useEffect(() => {
     if (!open) return;

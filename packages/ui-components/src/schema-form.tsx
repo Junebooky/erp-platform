@@ -21,6 +21,7 @@ export type SchemaFormProps = {
   busy?: boolean;
   submitError?: string;
   submitLabel?: string;
+  focusOnMount?: boolean;
 };
 
 // The caller owns draft values and persistence. Server validation remains mandatory.
@@ -34,6 +35,7 @@ export function SchemaForm({
   busy = false,
   submitError,
   submitLabel = "저장하기",
+  focusOnMount = false,
 }: SchemaFormProps) {
   const prefix = useId();
   const form = useRef<HTMLFormElement>(null);
@@ -49,6 +51,10 @@ export function SchemaForm({
       if (form.current?.contains(control)) control?.focus();
     }
   }, [focusRequest]);
+
+  useEffect(() => {
+    if (focusOnMount) form.current?.querySelector<HTMLElement>("input:not(:disabled), select:not(:disabled), textarea:not(:disabled)")?.focus();
+  }, [focusOnMount]);
 
   function renderField(field: FormField) {
     const props = {
@@ -71,7 +77,7 @@ export function SchemaForm({
         }),
     };
     if (field.type === "select")
-      return <Select key={field.id} {...props} options={field.options} />;
+      return <Select key={field.id} {...props} options={field.options} placeholder={field.placeholder ?? (field.required ? "선택해 주세요" : "선택 안 함")} placeholderDisabled={Boolean(field.required)} />;
     if (field.type === "textarea")
       return (
         <Textarea
@@ -112,6 +118,7 @@ export function SchemaForm({
         onSubmit(formPayload(fields, values));
       }}
     >
+      {fields.some((field) => field.required) && <p className="erp-form-required-note">* 필수 항목</p>}
       <div className="erp-form-fields">{basic.map(renderField)}</div>
       {advanced.length > 0 && (
         <>

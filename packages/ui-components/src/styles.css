@@ -291,3 +291,14 @@
   white-space: nowrap;
   border: 0;
 }
+
+.erp-required {
+  color: var(--erp-error);
+}
+.erp-form-required-note {
+  color: var(--erp-secondary);
+  font-size: var(--erp-caption-size);
+}
+.erp-status svg {
+  flex-shrink: 0;
+}

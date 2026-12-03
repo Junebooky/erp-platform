@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Button,
   DataTable,
@@ -160,7 +160,7 @@ const toValues = (row: Customer): FormValues => ({
 
 function PanelForm(props: Omit<SchemaFormProps, "onCancel">) {
   const requestClose = useDetailPanelClose();
-  return <SchemaForm {...props} onCancel={requestClose} />;
+  return <SchemaForm {...props} focusOnMount onCancel={requestClose} />;
 }
 
 const viewSchema: ViewSchema<Customer> = {
@@ -181,6 +181,7 @@ function MultiViewPreview(props: DataTableProps<Customer>) {
 
 export function TablePreview({ multiView = false }: { multiView?: boolean }) {
   const [customers, setCustomers] = useState(records);
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<FormValues>({});
@@ -220,19 +221,19 @@ export function TablePreview({ multiView = false }: { multiView?: boolean }) {
     setMessage("예시 정보를 저장했어요.");
   }
 
-  const [mode, setMode] = useState<"ready" | "empty" | "loading" | "error">(
+  const [mode, setMode] = useState<"ready" | "empty" | "loading" | "error" | "denied">(
     "ready",
   );
   const View = multiView ? MultiViewPreview : DataTable<Customer>;
   return (
     <div className="min-w-0 space-y-4">
       <header>
-        <h1 className="text-[1.375rem] font-semibold">
+        <h1 ref={headingRef} tabIndex={-1} className="text-[1.375rem] font-semibold">
           {multiView ? "공통 데이터 뷰" : "공통 테이블"}
         </h1>
         <p className="text-erp-secondary">
           {multiView
-            ? "같은 정보를 업무에 맞는 보기 방식으로 확인해 보세요. 캘린더는 등록일 기준이에요."
+            ? "같은 정보를 원하는 방식으로 확인해 보세요. 캘린더는 등록일 기준이에요."
             : "예시 고객 목록으로 검색과 정렬을 확인해 보세요."}
         </p>
       </header>
@@ -246,13 +247,14 @@ export function TablePreview({ multiView = false }: { multiView?: boolean }) {
             { value: "empty", label: "빈 목록" },
             { value: "loading", label: "로딩" },
             { value: "error", label: "오류" },
+            { value: "denied", label: "권한 제한" },
           ]}
         />
       </div>
       <View
         key={mode}
         label="고객 목록"
-        rows={mode === "empty" ? [] : customers}
+        rows={mode === "empty" || mode === "denied" ? [] : customers}
         columns={columns}
         getRowId={(row) => row.id}
         getRowLabel={(row) => row.name}
@@ -281,6 +283,7 @@ export function TablePreview({ multiView = false }: { multiView?: boolean }) {
         title="고객 정보"
         dirty={dirty}
         onClose={closeCustomer}
+        returnFocusRef={headingRef}
       >
         {active && (
           <div className="space-y-4">
