@@ -15,5 +15,6 @@
 | POLICY-UX | 고객 중심 · TOSS 영감 미니멀/심플 · 친절·간결한 문구 · 모든 플랫폼 | DESIGN_PHILOSOPHY.md |
 | APPROVAL-00 | Phase 00 전체 진행 · Public 유지 | ROADMAP.md |
 | APPROVAL-01-AB | Phase 01-A/B · 고객 중심 UX 유지 · Public 유지 · 후속 범위 제외 | ROADMAP.md |
+| APPROVAL-01-C | Classic Application Shell · 메뉴 이동 · 모바일 내비게이션 | APPLICATION_SHELL.md |
 
 세부 수치, 예시 데이터, 공급업체 플랜, 구현 시안은 별도 명시 승인이 없는 한 후보/검증 대상이다.

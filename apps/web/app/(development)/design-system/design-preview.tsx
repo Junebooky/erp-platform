@@ -18,7 +18,8 @@ import {
   Tooltip,
 } from "@erp/ui-components";
 
-export function DesignPreview() {
+export function DesignPreview({ embedded = false }: { embedded?: boolean }) {
+  const Container = embedded ? "div" : "main";
   const [name, setName] = useState("");
   const [owner, setOwner] = useState("");
   const [memo, setMemo] = useState("");
@@ -33,7 +34,7 @@ export function DesignPreview() {
   const [recovered, setRecovered] = useState(false);
 
   return (
-    <main className="mx-auto max-w-[920px] px-4 py-8 sm:px-6">
+    <Container className={embedded ? "max-w-[920px]" : "mx-auto max-w-[920px] px-4 py-8 sm:px-6"}>
       <header className="mb-6">
         <p className="text-erp-secondary">개발용 미리보기 · 예시 데이터</p>
         <h1 className="text-[1.375rem] font-semibold">디자인 시스템</h1>
@@ -235,6 +236,6 @@ export function DesignPreview() {
         이 화면은 UI 검증용이에요. 실제 고객 데이터나 외부 서비스와 연결되지
         않아요.
       </p>
-    </main>
+    </Container>
   );
 }
