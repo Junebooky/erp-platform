@@ -19,7 +19,7 @@ test("shared UI validates input and exposes real interactions", async ({
   await form.getByRole("button", { name: "고객 등록하기" }).click();
   await expect(form.getByRole("status")).toContainText("테스트 고객");
   await form.getByRole("button", { name: "알림 닫기" }).click();
-  await expect(form.getByRole("status")).toHaveCount(0);
+  await expect(form.getByRole("status")).toBeEmpty();
   await page
     .getByRole("checkbox", { name: "담당자에게 알리기 (예시)" })
     .check();
@@ -55,7 +55,7 @@ test("dialog closes by Escape and returns focus, confirmation is local only", as
   await expect(trigger).toBeEnabled();
 });
 
-test("approved tokens and contrast are applied in the browser", async ({
+test("approved tokens and local font are applied in the browser", async ({
   page,
 }) => {
   await page.goto("/design-system");
@@ -78,4 +78,46 @@ test("approved tokens and contrast are applied in the browser", async ({
       );
     }),
   ).toBe(true);
+});
+
+test("tooltip is linked to its trigger and dismissible by keyboard", async ({
+  page,
+}) => {
+  await page.goto("/design-system");
+  const trigger = page.getByRole("button", { name: "예시 고객 삭제" });
+  await trigger.focus();
+  const tooltip = page.getByRole("tooltip");
+  await expect(tooltip).toBeVisible();
+  const id = await tooltip.getAttribute("id");
+  expect(id).toBeTruthy();
+  await expect(trigger).toHaveAttribute("aria-describedby", id!);
+  await page.keyboard.press("Escape");
+  await expect(tooltip).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+});
+
+test("narrow layouts and reduced motion preserve usable controls", async ({
+  page,
+}) => {
+  await page.goto("/design-system");
+  for (const width of [320, 390, 768, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+  }
+  await page.setViewportSize({ width: 320, height: 800 });
+  const input = page.getByRole("textbox", { name: "고객사 이름" });
+  const bounds = await input.boundingBox();
+  expect(bounds?.height).toBeGreaterThanOrEqual(44);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(
+    await page.evaluate(() =>
+      getComputedStyle(document.documentElement)
+        .getPropertyValue("--erp-motion")
+        .trim(),
+    ),
+  ).toBe("0ms");
 });

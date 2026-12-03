@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
-import type { ReactNode } from "react";
+import { cloneElement, useEffect, useId, useRef, useState } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { Button } from "./button";
 
 export function Dialog({
@@ -58,24 +58,35 @@ export function Tooltip({
   children,
 }: {
   label: string;
-  children: ReactNode;
+  children: ReactElement<{ "aria-describedby"?: string }>;
 }) {
   const id = useId();
-  const [visible, setVisible] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  const visible = (hovered || focused) && !dismissed;
   return (
     <span
       className="erp-tooltip-wrap"
-      onMouseEnter={() => setVisible(true)}
-      onMouseLeave={() => setVisible(false)}
-      onFocus={() => setVisible(true)}
-      onBlur={() => setVisible(false)}
+      onMouseEnter={() => {
+        setHovered(true);
+        setDismissed(false);
+      }}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => {
+        setFocused(true);
+        setDismissed(false);
+      }}
+      onBlur={() => setFocused(false)}
       onKeyDown={(e) => {
-        if (e.key === "Escape") setVisible(false);
+        if (e.key === "Escape") setDismissed(true);
       }}
     >
-      <span className="erp-tooltip-trigger" aria-describedby={id}>
-        {children}
-      </span>
+      {cloneElement(children, {
+        "aria-describedby": [children.props["aria-describedby"], id]
+          .filter(Boolean)
+          .join(" "),
+      })}
       <span id={id} role="tooltip" className="erp-tooltip" hidden={!visible}>
         {label}
       </span>
@@ -93,16 +104,24 @@ export function Toast({
   tone?: "success" | "error";
 }) {
   return (
-    <div className={`erp-toast erp-toast--${tone}`} hidden={!message}>
-      <span role={tone === "error" ? "alert" : "status"}>{message}</span>
-      <button
-        type="button"
-        className="erp-icon-button"
-        aria-label="알림 닫기"
-        onClick={onDismiss}
-      >
-        ×
-      </button>
-    </div>
+    <>
+      <span className="erp-sr-only" role="status" aria-atomic="true">
+        {tone === "success" ? message : ""}
+      </span>
+      <span className="erp-sr-only" role="alert" aria-atomic="true">
+        {tone === "error" ? message : ""}
+      </span>
+      <div className={`erp-toast erp-toast--${tone}`} hidden={!message}>
+        <span aria-hidden="true">{message}</span>
+        <button
+          type="button"
+          className="erp-icon-button"
+          aria-label="알림 닫기"
+          onClick={onDismiss}
+        >
+          ×
+        </button>
+      </div>
+    </>
   );
 }
