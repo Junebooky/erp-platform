@@ -157,7 +157,7 @@ alter table erp_core.membership_org_units force row level security;
 create function erp_private.has_active_membership(target_tenant uuid)
 returns boolean language sql stable security definer set search_path = ''
 as $$
-  select coalesce((select auth.jwt()->>'is_anonymous') = 'false', false)
+  select coalesce(((select auth.jwt())->>'is_anonymous') = 'false', false)
     and (select auth.uid()) is not null
     and exists (
       select 1 from erp_core.memberships m
@@ -177,7 +177,7 @@ grant select on erp_core.tenants, erp_core.user_profiles, erp_core.memberships t
 create policy tenants_read_own_active on erp_core.tenants for select to authenticated
 using (erp_private.has_active_membership(id));
 create policy profiles_read_self on erp_core.user_profiles for select to authenticated
-using ((select auth.uid()) = id and (select auth.jwt()->>'is_anonymous') = 'false');
+using ((select auth.uid()) = id and ((select auth.jwt())->>'is_anonymous') = 'false');
 create policy memberships_read_self_active on erp_core.memberships for select to authenticated
 using (user_id = (select auth.uid()) and status = 'active' and erp_private.has_active_membership(tenant_id));
 -- Remaining six tables intentionally have no policies or client grants.
