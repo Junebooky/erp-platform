@@ -6,8 +6,7 @@ const files = execFileSync("git", ["ls-files", "-z"], {
 })
   .split("\0")
   .filter(Boolean);
-const sensitiveName =
-  /(^|\/)(?:\.env(?:\..*)?|[^/]+\.(?:pem|key|p12|pfx))$/i;
+const sensitiveName = /(^|\/)(?:\.env(?:\..*)?|[^/]+\.(?:pem|key|p12|pfx))$/i;
 const patterns = [
   /-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----/,
   /gh[pousr]_[A-Za-z0-9]{30,}/,

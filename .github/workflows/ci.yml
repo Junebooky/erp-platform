@@ -37,6 +37,11 @@ jobs:
           name: pnpm-lockfile
           path: pnpm-lock.yaml
           if-no-files-found: error
+      - name: Export generated lockfile for initial commit
+        run: |
+          if ! git ls-files --error-unmatch pnpm-lock.yaml >/dev/null 2>&1; then
+            node -e 'const s=require("node:fs").readFileSync("pnpm-lock.yaml").toString("base64"); for(let i=0;i<s.length;i+=2048)console.log("LOCKFILE_CHUNK:"+s.slice(i,i+2048)); console.log("LOCKFILE_END:"+s.length)'
+          fi
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm format:check
