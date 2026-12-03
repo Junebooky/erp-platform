@@ -1,0 +1,10 @@
+# Open questions / blockers
+- 상세 UI 토큰, 반응형 breakpoint, Pretendard 제공 방식: Phase 01.
+- DB schema, RLS 구현, Auth/MFA 세부, 저장 지역/백업/RPO/RTO/보존, 개인정보 요건: Phase 02 이후.
+- 구체 Worker 호스팅/큐 실행 환경: Phase 06.
+- 실제 고객 Pilot 및 테스트 규모: Phase 07–08. 실제 고객 정보는 Public에 기록하지 않는다.
+- 모델/LLM 비용/외부 연동 자격: Phase 09.
+- 가격, 구독, 계약, 상용 법적 요건: Phase 10.
+- 초기 도구 버전은 후보로 시작하며 실제 설치·호환성·취약점 검사로 확정. lockfile 생성과 재현성 검증이 필수. 현재 실행 환경의 npm DNS 접근 실패로 로컬 설치는 검증 불가; CI 결과 확인 필요.
+- 브랜치 보호 기능 및 별도 리뷰어/설정 권한 확인. 운영 main 병합은 별도 검토.
+- 공개 저장소 유지 승인. 설계 문서에는 고객 데이터, 개인 정보, 비공개 영업 자료, 비밀정보 금지.
