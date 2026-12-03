@@ -259,63 +259,63 @@ export function TablePreview() {
         onClose={closeCustomer}
       >
         {active && (
-            <div className="space-y-4">
-              <h3 className="text-[1.375rem] font-semibold break-words">
-                {active.name}
-              </h3>
-              {editing ? (
-                <PanelForm
-                  label="고객 정보 수정"
-                  fields={fields}
-                  values={draft}
-                  onChange={setDraft}
-                  onSubmit={saveCustomer}
-                />
-              ) : (
-                <>
-                  <dl className="grid gap-3">
+          <div className="space-y-4">
+            <h3 className="text-[1.375rem] font-semibold break-words">
+              {active.name}
+            </h3>
+            {editing ? (
+              <PanelForm
+                label="고객 정보 수정"
+                fields={fields}
+                values={draft}
+                onChange={setDraft}
+                onSubmit={saveCustomer}
+              />
+            ) : (
+              <>
+                <dl className="grid gap-3">
+                  <div>
+                    <dt className="text-erp-secondary">담당자</dt>
+                    <dd className="break-words">{active.owner}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-erp-secondary">상태</dt>
+                    <dd>
+                      <Status tone={tones[active.status]}>
+                        {active.status}
+                      </Status>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-erp-secondary">등록일</dt>
+                    <dd>{active.date}</dd>
+                  </div>
+                  {active.memo && (
                     <div>
-                      <dt className="text-erp-secondary">담당자</dt>
-                      <dd className="break-words">{active.owner}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-erp-secondary">상태</dt>
-                      <dd>
-                        <Status tone={tones[active.status]}>
-                          {active.status}
-                        </Status>
+                      <dt className="text-erp-secondary">메모</dt>
+                      <dd className="whitespace-pre-wrap break-words">
+                        {active.memo}
                       </dd>
                     </div>
-                    <div>
-                      <dt className="text-erp-secondary">등록일</dt>
-                      <dd>{active.date}</dd>
-                    </div>
-                    {active.memo && (
-                      <div>
-                        <dt className="text-erp-secondary">메모</dt>
-                        <dd className="whitespace-pre-wrap break-words">
-                          {active.memo}
-                        </dd>
-                      </div>
-                    )}
-                  </dl>
-                  <Button
-                    variant="secondary"
-                    onClick={() => {
-                      setDraft(toValues(active));
-                      setEditing(true);
-                      setMessage("");
-                    }}
-                  >
-                    수정하기
-                  </Button>
-                  <Toast message={message} onDismiss={() => setMessage("")} />
-                </>
-              )}
-              <p className="text-erp-secondary">
-                개발 검수용 예시 정보예요. 실제 데이터는 저장하지 않아요.
-              </p>
-            </div>
+                  )}
+                </dl>
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    setDraft(toValues(active));
+                    setEditing(true);
+                    setMessage("");
+                  }}
+                >
+                  수정하기
+                </Button>
+                <Toast message={message} onDismiss={() => setMessage("")} />
+              </>
+            )}
+            <p className="text-erp-secondary">
+              개발 검수용 예시 정보예요. 실제 데이터는 저장하지 않아요.
+            </p>
+          </div>
         )}
       </DetailPanel>
     </div>
