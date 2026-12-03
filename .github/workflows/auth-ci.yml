@@ -1,0 +1,54 @@
+name: Auth CI
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: auth-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 2.122.1
+      - run: npm install --global pnpm@10.15.1
+      - name: Install auth SDK candidates
+        run: pnpm --filter @erp/web add --save-exact @supabase/ssr@0.12.7 @supabase/supabase-js@2
+      - name: Build web application
+        run: pnpm build
+      - name: Start isolated local Auth and email capture
+        run: |
+          supabase start --help
+          supabase status --help
+          supabase start > "$RUNNER_TEMP/erp-local-start.log" 2>&1 || { echo "Local stack startup failed (credentials not logged)."; exit 1; }
+          supabase status -o env > "$RUNNER_TEMP/erp-local-auth.env"
+          source "$RUNNER_TEMP/erp-local-auth.env"
+          test -n "$ANON_KEY"
+          test -n "$SERVICE_ROLE_KEY"
+          echo "::add-mask::$ANON_KEY"
+          echo "::add-mask::$SERVICE_ROLE_KEY"
+          echo "ERP_AUTH_LOCAL=1" >> "$GITHUB_ENV"
+          echo "ERP_AUTH_URL=http://127.0.0.1:54321" >> "$GITHUB_ENV"
+          echo "ERP_AUTH_PUBLIC_KEY=$ANON_KEY" >> "$GITHUB_ENV"
+          echo "ERP_AUTH_TEST_ADMIN_KEY=$SERVICE_ROLE_KEY" >> "$GITHUB_ENV"
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Real local authentication browser tests
+        run: pnpm exec playwright test --config playwright.auth.config.ts
+      - name: Stop disposable stack
+        if: always()
+        run: |
+          supabase stop --no-backup
+          rm -f "$RUNNER_TEMP/erp-local-auth.env" "$RUNNER_TEMP/erp-local-start.log"

@@ -25,3 +25,6 @@ Phase 01-F: `/shell-preview/views`에서 동일한 가상 데이터의 테이블
 
 ## Phase 02-A DB 검수
 [데이터 기반 명세](docs/TENANT_DATA_FOUNDATION.md). 전용 개발 체크아웃에서만 Docker와 고정 Supabase CLI를 사용하세요. CI는 일회용 로컬 DB에 마이그레이션을 적용하고 pgTAP으로 검사합니다. 운영 프로젝트 연결·원격 reset·push 금지. 실제 고객 데이터 없음.
+
+## Phase 02-B 로컬 인증
+[인증 명세](docs/AUTHENTICATION.md). 전용 개발 체크아웃의 `supabase start`에서 로컬 Auth/Mailpit 사용. 앱 프로세스에 ERP_AUTH_LOCAL=1, ERP_AUTH_URL=http://127.0.0.1:54321, ERP_AUTH_PUBLIC_KEY(로컬 CLI가 제공하는 공개 키)를 설정하면 `/auth/login`을 검수할 수 있어요. 실제 계정 및 메일 사용 금지. 기본 비활성화, 업무 화면 접근 없음. 운영 키/프로젝트 연결 금지.
