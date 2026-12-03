@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { TablePreview } from "../table-preview";
 import { DesignPreview } from "../../design-system/design-preview";
 
 export default async function ShellPreviewPage({
@@ -9,6 +10,7 @@ export default async function ShellPreviewPage({
 }) {
   const { section = [] } = await params;
   if (section.length > 1) notFound();
+  if (section[0] === "table") return <TablePreview />;
   if (section[0] === "components") return <DesignPreview embedded />;
   if (section[0] === "tokens") {
     return (

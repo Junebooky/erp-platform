@@ -3,3 +3,6 @@
 
 ## Phase 01-B 구현 후보
 `@erp/ui-components`: Button, Input, Textarea, Select, Checkbox, Radio, Switch, Dialog, Tooltip, Toast, Status, EmptyState, Skeleton, ErrorState. Native input/select/dialog 우선, 명시적 라벨·오류 연결·키보드 초점·실제 처리 결과에 맞는 메시지. 고객 업무 페이지는 아직 없음. /design-system은 개발 검수용이며 운영 빌드에서는 기본 차단(테스트에서만 ERP_UI_PREVIEW=1로 활성화). 실제 저장·삭제가 아닌 예시 동작만 수행. 토큰 및 컴포넌트 검증 후 다음 Phase 01-C 제안. Shell/테이블/상세 패널/DB/AI 미구현.
+
+## Phase 01-D — Universal Data Table
+공통 DataTable 및 TableColumn/Filter/Query 규격. Flat Table, 검색 가능 필드 명시, 조건 필터, 숫자/텍스트 정렬, 선택적 컬럼 표시, 페이지 이동, 현재 페이지 선택(조건·정렬·페이지 변경 시 해제), 접근 가능한 native table, aria-sort, 일부 선택 표시, 모바일 표 내부 스크롤. 검색·필터·선택·페이지 이동은 필요한 경우만 노출한다. 로딩/빈 목록/검색 결과 없음/오류/재시도 상태를 기존 컴포넌트로 구성. onOpenRow는 실제 호출자가 제공할 때만 표시하며 400px 상세 패널은 01-E. 현재는 전달받은 로컬 데이터만 처리하며 TableQuery는 향후 서버 연동 규격 후보. 권한은 호출자·서버에서 검증한다. /shell-preview/table은 개발 전용 가상 데이터이며 실제 CRUD/일괄 실행/DB 연동 없음. 외부 라이브러리 추가 없음. 
