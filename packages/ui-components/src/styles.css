@@ -1,0 +1,291 @@
+@import "./shell.css";
+@import "./data-table.css";
+
+.erp-button,
+.erp-control,
+.erp-choice,
+.erp-switch,
+.erp-dialog,
+.erp-toast,
+.erp-status,
+.erp-state,
+.erp-skeleton {
+  font-family: var(--erp-font);
+  font-size: var(--erp-text-size);
+}
+.erp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--erp-gap-2);
+  min-height: var(--erp-button-height);
+  padding: 4px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--erp-radius);
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background-color var(--erp-motion);
+  white-space: normal;
+}
+.erp-button--primary {
+  background: var(--erp-primary);
+  color: white;
+}
+.erp-button--primary:not(:disabled):hover {
+  background: var(--erp-primary-hover);
+}
+.erp-button--secondary {
+  background: var(--erp-surface);
+  border-color: var(--erp-control-border);
+  color: var(--erp-text);
+}
+.erp-button--secondary:not(:disabled):hover,
+.erp-button--text:not(:disabled):hover {
+  background: var(--erp-background);
+}
+.erp-button--text {
+  color: var(--erp-primary);
+  background: transparent;
+}
+.erp-button--danger {
+  background: var(--erp-error);
+  color: white;
+}
+.erp-button:disabled {
+  cursor: not-allowed;
+  background: var(--erp-disabled);
+  color: var(--erp-secondary);
+  border-color: transparent;
+}
+.erp-button:focus-visible,
+.erp-control:focus-visible,
+.erp-choice input:focus-visible,
+.erp-switch:focus-visible,
+.erp-icon-button:focus-visible {
+  outline: 2px solid var(--erp-focus);
+  outline-offset: 2px;
+}
+.erp-field {
+  display: grid;
+  gap: var(--erp-gap-1);
+  min-width: 0;
+}
+.erp-field label {
+  font-weight: 600;
+}
+.erp-field p {
+  margin: 0;
+  font-size: var(--erp-caption-size);
+  color: var(--erp-secondary);
+}
+.erp-field .erp-field-error {
+  color: var(--erp-error);
+}
+.erp-control {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--erp-input-height);
+  padding: 6px 10px;
+  border: 1px solid var(--erp-control-border);
+  border-radius: var(--erp-radius);
+  background: var(--erp-surface);
+  color: var(--erp-text);
+  line-height: 1.5;
+}
+.erp-control::placeholder {
+  color: var(--erp-placeholder);
+}
+.erp-control[aria-invalid="true"] {
+  border-color: var(--erp-error);
+}
+.erp-control:disabled,
+.erp-control[readonly] {
+  background: var(--erp-background);
+}
+.erp-textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+.erp-choice {
+  display: flex;
+  min-height: var(--erp-button-height);
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+}
+.erp-choice input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--erp-primary);
+}
+.erp-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--erp-button-height);
+  color: var(--erp-text);
+  cursor: pointer;
+}
+.erp-switch:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.erp-switch-track {
+  display: inline-flex;
+  align-items: center;
+  width: 34px;
+  height: 20px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--erp-control-border);
+}
+.erp-switch-track > span {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: white;
+  transition: transform var(--erp-motion);
+}
+.erp-switch[aria-checked="true"] .erp-switch-track {
+  background: var(--erp-primary);
+}
+.erp-switch[aria-checked="true"] .erp-switch-track > span {
+  transform: translateX(14px);
+}
+.erp-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(400px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  border: 1px solid var(--erp-border);
+  border-radius: var(--erp-radius);
+  padding: 24px;
+  background: var(--erp-surface);
+  color: var(--erp-text);
+}
+.erp-dialog::backdrop {
+  background: rgb(24 35 43 / 32%);
+}
+.erp-dialog h2 {
+  font-size: var(--erp-section-size);
+  font-weight: 650;
+  margin: 0 0 8px;
+}
+.erp-dialog p {
+  color: var(--erp-secondary);
+  margin: 0 0 16px;
+}
+.erp-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.erp-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.erp-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: max-content;
+  max-width: min(200px, 70vw);
+  z-index: 2;
+  background: var(--erp-text);
+  color: white;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: var(--erp-caption-size);
+}
+.erp-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--erp-surface);
+  border: 1px solid var(--erp-border);
+  border-radius: var(--erp-radius);
+  padding: 8px 12px;
+  color: var(--erp-primary);
+}
+.erp-toast[hidden],
+.erp-tooltip[hidden] {
+  display: none;
+}
+.erp-toast--error {
+  color: var(--erp-error);
+}
+.erp-icon-button {
+  min-height: var(--erp-button-height);
+  min-width: var(--erp-button-height);
+  font-size: 1.125rem;
+  cursor: pointer;
+  color: var(--erp-secondary);
+}
+.erp-status {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--erp-secondary);
+}
+.erp-status--success {
+  color: var(--erp-primary);
+}
+.erp-status--warning {
+  color: var(--erp-warning);
+}
+.erp-status--error {
+  color: var(--erp-error);
+}
+.erp-state {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 24px 12px;
+}
+.erp-state h3 {
+  font-size: var(--erp-section-size);
+  font-weight: 600;
+  margin: 0;
+}
+.erp-state p {
+  color: var(--erp-secondary);
+  margin: 4px 0;
+}
+.erp-skeleton {
+  display: grid;
+  gap: 8px;
+  color: var(--erp-secondary);
+}
+.erp-skeleton-line {
+  height: 12px;
+  border-radius: 4px;
+  background: var(--erp-disabled);
+  width: 100%;
+}
+.erp-skeleton-short {
+  width: 55%;
+}
+@media (pointer: coarse), (max-width: 767px) {
+  .erp-control {
+    font-size: 1rem;
+  }
+}
+.erp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

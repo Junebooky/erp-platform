@@ -1,0 +1,3 @@
+# Workflow & AI Automation V0.1 — ADR-009
+승인: 규칙 기반 Workflow + 선택적 AI, 단계형 편집기 우선 + 노드형 확장, Universal Inbox, 공통 Connector Engine, 공급업체 독립 AI Gateway, 단일 AI 비서 + 전문 업무 도구, 이벤트 + 큐 + 예외 관리, 규칙 기반 우선.
+Trigger/Condition/Action/Branch/Approval/Delay/Schedule/AI Transform/Error Handler/Subworkflow를 검증된 정의로 구성. 초기에는 임의 스크립트·무제한 반복 금지. Inbox는 원본/스레드/첨부/추출/수정/업무 연결과 중복 방지. Connector는 기업별 인증·최소 범위·표준화·충돌·외부 ID·동기화 검증. Outbox, durable queue, idempotency, 제한 재시도, dead letter, 동시성, 버전 고정, 시간대, 실행 이력과 Exception Center. 외부 결과 불명 시 재실행 금지, 결과 조회 후 판단. 실행 시 권한 재검증, 개별 승인과 자동화 활성화 분리. AI는 이해/초안, 계산/검증/실행은 규칙. 위험도 1 조회, 2 초안, 3 사용자 확인, 4 명시 승인/MFA, 5 송금·권한 상승·보안 해제는 초기 AI 제외. 외부 자료 지시는 신뢰하지 않음. 기업별 예산 제한 및 감사. AI 장애에도 독립 ERP 유지. Provider와 연동 자격은 Phase 09 검증.
