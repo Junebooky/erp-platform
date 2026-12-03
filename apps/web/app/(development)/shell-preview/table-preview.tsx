@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { DataTable, Select, Status } from "@erp/ui-components";
-import type { DataColumn, StatusTone } from "@erp/ui-components";
+import { Button, DataTable, DetailPanel, SchemaForm, Select, Status, Toast, isFormDirty } from "@erp/ui-components";
+import type { DataColumn, FormField, FormValues, StatusTone } from "@erp/ui-components";
 
 type Customer = {
   id: string;
@@ -10,6 +10,7 @@ type Customer = {
   owner: string;
   date: string;
   status: string;
+  memo?: string;
 };
 const records: Customer[] = [
   {
@@ -98,7 +99,41 @@ const columns: DataColumn<Customer>[] = [
   },
 ];
 
+const fields: FormField[] = [
+  { id: "name", label: "고객사 이름", type: "text", required: true, requiredMessage: "고객사 이름을 입력해 주세요.", maxLength: 100 },
+  { id: "owner", label: "담당자", type: "text", required: true, requiredMessage: "담당자 이름을 입력해 주세요.", maxLength: 100 },
+  { id: "status", label: "상태", type: "select", required: true, options: Object.keys(tones).map((value) => ({ value, label: value })) },
+  { id: "memo", label: "메모 (선택)", type: "textarea", advanced: true, maxLength: 500, placeholder: "필요한 내용을 남겨 주세요." },
+];
+const toValues = (row: Customer): FormValues => ({ name: row.name, owner: row.owner, status: row.status, memo: row.memo ?? "" });
+
 export function TablePreview() {
+  const [customers, setCustomers] = useState(records);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState<FormValues>({});
+  const [message, setMessage] = useState("");
+  const active = customers.find((row) => row.id === activeId);
+  const dirty = Boolean(active && editing && isFormDirty(fields, toValues(active), draft));
+  function openCustomer(row: Customer) {
+    setActiveId(row.id);
+    setDraft(toValues(row));
+    setEditing(false);
+    setMessage("");
+  }
+  function closeCustomer() {
+    setActiveId(null);
+    setEditing(false);
+    setDraft({});
+    setMessage("");
+  }
+  function saveCustomer(values: FormValues) {
+    if (!active) return;
+    setCustomers((current) => current.map((row) => row.id === active.id ? { ...row, name: values.name, owner: values.owner, status: values.status, memo: values.memo } : row));
+    setEditing(false);
+    setMessage("예시 정보를 저장했어요.");
+  }
+
   const [mode, setMode] = useState<"ready" | "empty" | "loading" | "error">(
     "ready",
   );
@@ -126,7 +161,7 @@ export function TablePreview() {
       <DataTable
         key={mode}
         label="고객 목록"
-        rows={mode === "empty" ? [] : records}
+        rows={mode === "empty" ? [] : customers}
         columns={columns}
         getRowId={(row) => row.id}
         getRowLabel={(row) => row.name}
@@ -147,7 +182,31 @@ export function TablePreview() {
         state={mode === "empty" ? "ready" : mode}
         onRetry={() => setMode("ready")}
         emptyTitle="아직 등록된 고객이 없어요"
+        openColumnId="name"
+        onOpenRow={openCustomer}
       />
+      <DetailPanel open={Boolean(active)} title="고객 정보" dirty={dirty} onClose={closeCustomer}>
+        {(requestClose) => active && (
+          <div className="space-y-4">
+            <h3 className="text-[1.375rem] font-semibold break-words">{active.name}</h3>
+            {editing ? (
+              <SchemaForm label="고객 정보 수정" fields={fields} values={draft} onChange={setDraft} onSubmit={saveCustomer} onCancel={requestClose} />
+            ) : (
+              <>
+                <dl className="grid gap-3">
+                  <div><dt className="text-erp-secondary">담당자</dt><dd className="break-words">{active.owner}</dd></div>
+                  <div><dt className="text-erp-secondary">상태</dt><dd><Status tone={tones[active.status]}>{active.status}</Status></dd></div>
+                  <div><dt className="text-erp-secondary">등록일</dt><dd>{active.date}</dd></div>
+                  {active.memo && <div><dt className="text-erp-secondary">메모</dt><dd className="whitespace-pre-wrap break-words">{active.memo}</dd></div>}
+                </dl>
+                <Button variant="secondary" onClick={() => { setDraft(toValues(active)); setEditing(true); setMessage(""); }}>수정하기</Button>
+                <Toast message={message} onDismiss={() => setMessage("")} />
+              </>
+            )}
+            <p className="text-erp-secondary">개발 검수용 예시 정보예요. 실제 데이터는 저장하지 않아요.</p>
+          </div>
+        )}
+      </DetailPanel>
     </div>
   );
 }
